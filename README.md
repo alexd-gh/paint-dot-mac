@@ -3,7 +3,8 @@
 **A native macOS raster image editor with Paint.NET's workflow.** One window for many images, floating Tools,
 History, Layers and Colors panels, all 19 tools, unlimited undo, layers with 14 blend modes and layer groups,
 13 adjustments and 48 effects with live preview, GPU shader plugins you can write in the app, and an AI Assist menu
-that selects subjects, people, faces and text and removes backgrounds on your Mac. Built for the Mac
+that selects subjects and objects, removes backgrounds and objects, reads and translates text, and turns a plain
+description into edits, on your Mac. Built for the Mac
 with Swift, AppKit and Metal.
 
 This repository holds Paint.MAC's release downloads, documentation and issue tracker. The app's source code is not
@@ -13,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.3](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.3) (December 2, 2026): the AI Assist menu, with Select Subject, Remove Background and Live Text on your Mac ([what's new](CHANGELOG.md#03--2026-12-02)) |
+| Latest version | [0.4](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.4) (December 2, 2026): Object Select, Remove Object, Describe an Edit, Translate Text, Scan Document and more in AI Assist ([what's new](CHANGELOG.md#04--2026-12-02)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -117,21 +118,31 @@ unzip it and drag **Paint.MAC** to Applications.
 
 ### AI Assist
 
-Everything in the **AI Assist** menu runs on Apple's built-in Vision and Core Image models, on your Mac. Nothing is
-downloaded or uploaded, and there's no account. Paint.NET has no equivalent, so these commands have their own menu
-and the others keep Paint.NET's layout.
+Everything in the **AI Assist** menu runs on Apple's on-device models, on your Mac, with no account. Paint.NET has no
+equivalent, so these commands have their own menu and the others keep Paint.NET's layout. AI Assist is experimental:
+check results before you save, or turn it off in the menu or in Settings › AI Assist.
 
-- **Select:** Select Subject (⌥⌘A), Select People, Select Faces and Select Text. Selections are soft-edged and follow
-  the Tool Bar's selection mode, so you can add to or subtract from what you have.
-- **Live Text:** Copy Text (⌥⌘T) copies the text in the image, or only the words inside the selection.
+- **Select:** Select Subject (⌥⌘A), Select People, Select Faces, Select Text and Select Shapes. Selections are
+  soft-edged and follow the Tool Bar's selection mode. On macOS 27, the Magic Wand's **Object (AI)** option selects
+  the object you click or drag a box around (⇧-click adds a part, ⇧⌥-click removes one), and **Refine Selection
+  Edge** snaps a rough selection to the object's edge.
+- **Text:** Copy Text (⌥⌘T) copies the text in the image, or only the words inside the selection. **Translate
+  Text** (macOS 15 or later) paints a translation on a new layer, matching each line's colours.
 - **Photo:** Auto Enhance (exposure, colour and contrast in one step, with optional red-eye removal), Straighten
-  (levels a tilted horizon) and Suggest Crop (selects what people will look at).
-- **Layer:** Remove Background, New Layer from Subject, and Pixelate Faces for sharing screenshots and photos.
+  (levels a tilted horizon), **Scan Document** (flattens a page, receipt or whiteboard photographed at an angle) and
+  Suggest Crop.
+- **Layer:** Remove Background, **Remove Object** (fills the selection with texture from around it), New Layer from
+  Subject, Pixelate Faces and **Trace Outline** (draws the outlines of shapes on a new layer).
+- **With Apple Intelligence:** **Describe an Edit** (⌥⌘E, macOS 26 or later) turns "warmer, with a soft vignette"
+  into Paint.MAC's own adjustments and effects, shows them for you to approve and applies them as one step you can
+  undo. **Describe Image** writes alt text and **Name Layer from Content** names a layer after what it shows
+  (macOS 27). **New Layer from Image Playground** adds a picture from Apple's Image Playground, and ShaderLab can
+  write an effect from a description (experimental).
 
 <table>
   <tr>
-    <td width="40%"><img src="docs/images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist menu</sub></td>
-    <td width="60%"><img src="docs/images/select-subject.jpg" alt="Select Subject around the subject of a photo"><br><sub>Select Subject</sub></td>
+    <td width="32%"><img src="docs/images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist menu</sub></td>
+    <td width="68%"><img src="docs/images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit: "warmer and more vivid, with a soft vignette"</sub></td>
   </tr>
 </table>
 
@@ -228,9 +239,9 @@ these screenshots, and the commit hashes in About are covered with a grey bar.
 
 ## Privacy and files
 
-Paint.MAC has **no telemetry, analytics or accounts**. AI Assist runs on your Mac and sends nothing anywhere. Its
-only network request is the update check, made when you
-choose Check for Updates or, if you turned it on, once a day. Help › Paint.MAC on GitHub opens this page in your
+Paint.MAC has **no telemetry, analytics or accounts**. AI Assist runs on your Mac and Paint.MAC uploads nothing.
+Paint.MAC's own only network request is the update check, made when you choose Check for Updates or, if you turned
+it on, once a day. macOS itself may download Apple's models for some AI Assist commands, as listed below. Help › Paint.MAC on GitHub opens this page in your
 browser.
 
 | Access | When | Why |
@@ -239,6 +250,8 @@ browser.
 | Clipboard | When you paste, and when File › New checks the clipboard image's size | macOS may ask once whether Paint.MAC can paste from another app |
 | Camera or scanner | Only through File › Acquire | Handled by macOS (Image Capture, Continuity Camera) |
 | Network (updates) | Only when you choose Check for Updates, or once a day if you switch on **Check for updates automatically** (off unless you tick it) | Asks GitHub's public API for the latest release of this repository. No account, identifier or details about your Mac are sent; GitHub sees your IP address, as with any download |
+| Network (Apple models) | The first time you use the Magic Wand's Object mode or Refine Selection Edge (macOS 27), or translate into a language that isn't on your Mac | macOS downloads Apple's object selection model once; for translation, macOS asks before downloading a language. Paint.MAC sends nothing |
+| Apple Intelligence | Describe an Edit, Describe Image, Name Layer from Content, ShaderLab's writer | Apple's on-device language model, if Apple Intelligence is turned on. New Layer from Image Playground uses Apple's Image Playground, which may run on Apple's Private Cloud Compute |
 | Terminal | Only when you click **Update in Terminal** (Homebrew installs) | Opens Terminal with `brew upgrade --cask alexd-gh/tap/paintdotmac`, so you see every step |
 
 **Files it writes:**

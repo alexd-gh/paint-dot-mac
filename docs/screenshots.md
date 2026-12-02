@@ -72,13 +72,17 @@ and a Plugins submenu for your own shader effects.
 
 ## AI Assist
 
-On-device commands built on Apple's Vision and Core Image models, in their own menu: selections of the subject,
-people, faces and text, Live Text, photo fixes, and layer commands such as Remove Background. Nothing leaves the Mac.
+On-device commands built on Apple's models, in their own menu: selections of the subject, people, faces, text,
+shapes and objects, Live Text and translation, photo fixes such as Scan Document, layer commands such as Remove
+Background and Remove Object, and Apple Intelligence commands such as Describe an Edit. Paint.MAC uploads nothing.
 
 <table>
   <tr>
-    <td width="40%"><img src="images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist</sub></td>
-    <td width="60%"><img src="images/select-subject.jpg" alt="Select Subject around the subject of a photo"><br><sub>Select Subject</sub></td>
+    <td width="32%" rowspan="2"><img src="images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist</sub></td>
+    <td width="68%"><img src="images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit</sub></td>
+  </tr>
+  <tr>
+    <td><img src="images/select-subject.jpg" alt="Select Subject around the subject of a photo"><br><sub>Select Subject</sub></td>
   </tr>
 </table>
 

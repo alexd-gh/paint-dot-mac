@@ -2,6 +2,29 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.4 — 2026-12-02
+
+The rest of the AI Assist plan. Everything runs on your Mac with Apple's on-device models, and AI Assist is marked
+experimental: check results before you save, or turn it off in the menu or Settings › AI Assist.
+
+- **Object Select** (macOS 27). The Magic Wand's new **Object (AI)** option selects the object you click, or the one
+  inside a box you drag; ⇧-click adds a part and ⇧⌥-click removes one. **Refine Selection Edge** snaps a rough
+  selection to the object's edge. macOS downloads Apple's model the first time.
+- **Remove Object** fills the selection with texture from around it, so a selected object disappears.
+- **Describe an Edit** (⌥⌘E, Apple Intelligence, macOS 26 or later). Type "warmer and darker" and Apple Intelligence
+  picks Paint.MAC's own adjustments and effects; you see the list before anything changes, and it's one step to undo.
+- **Translate Text** (macOS 15 or later) paints a translation of the text in the image on a new layer, in each
+  line's colours. macOS asks before downloading a language.
+- **Scan Document** flattens a page, receipt or whiteboard photographed at an angle, optionally cleaned up for reading.
+- **Select Shapes** selects every clear shape, and **Trace Outline** draws their outlines on a new layer.
+- **Describe Image** writes alt text and **Name Layer from Content** names the active layer (macOS 27, Apple
+  Intelligence).
+- **New Layer from Image Playground** adds a picture from Apple's Image Playground sheet.
+- **ShaderLab** can write an effect from a description, retrying with the compiler's messages (experimental).
+- **About AI Assist** lists what each command runs on, and **Turn Off AI Assist** hides the menu.
+
+Also fixed: File › New no longer crashes the first time it's used.
+
 ## 0.3 — 2026-12-02
 
 A new **AI Assist** menu, between Layers and Adjustments. Everything in it runs on Apple's built-in Vision and Core

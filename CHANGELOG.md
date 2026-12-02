@@ -2,6 +2,15 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.1.1 — 2026-12-02
+
+Fixes for the first-run license prompt.
+
+- **Scrolling the license no longer hangs.** Scrolling it with a trackpad or mouse wheel made Paint.MAC stop
+  responding (spinning cursor); it now scrolls normally.
+- **The panels appear after you accept.** Tools, History, Layers and Colors stayed hidden behind the window after
+  Accept; they now show as usual.
+
 ## 0.1 — 2026-12-02
 
 First public release.

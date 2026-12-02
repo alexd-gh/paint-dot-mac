@@ -12,7 +12,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.1](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.1) (December 2, 2026) |
+| Latest version | [0.1.1](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.1.1) (December 2, 2026): fixes for the first-run license prompt ([what's new](CHANGELOG.md#011--2026-12-02)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |

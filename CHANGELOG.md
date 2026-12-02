@@ -2,6 +2,16 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.5 — 2026-12-02
+
+New images now start at **Full HD (1920 × 1080)** instead of 800 × 600, and you can pick your own default.
+
+- **Settings › Canvas › New images** sets the size and background of the blank image at launch and of File › New.
+  Choose a preset (Classic 800 × 600, HD, Full HD, QHD, 4K UHD, 5K, 6K or 8K UHD) or type a custom size, switch
+  between landscape and portrait, and see how much memory each image will need.
+- **File › New** starts from that default, or from the clipboard image's size when there is one. New **Default** and
+  **Presets** buttons change the size for one image without touching the setting.
+
 ## 0.4 — 2026-12-02
 
 The rest of the AI Assist plan. Everything runs on your Mac with Apple's on-device models, and AI Assist is marked

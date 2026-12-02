@@ -107,8 +107,9 @@ Effect dialogs are generated from each effect's controls (sliders, angles, check
 
 ## New image and resize
 
-File › New proposes the size of the image on the clipboard, as Paint.NET does, or else the last size you used, and
-shows the memory the image needs. Image › Resize works by percentage or absolute size with five resampling methods.
+File › New proposes the size of the image on the clipboard, as Paint.NET does, or else the default from Settings ›
+Canvas › New images (Full HD unless you change it), and shows the memory the image needs. Its Presets button and the
+setting offer Classic 800 × 600, HD, Full HD, QHD, 4K UHD, 5K, 6K and 8K UHD, in landscape or portrait. Image › Resize works by percentage or absolute size with five resampling methods.
 
 <table>
   <tr>
@@ -135,7 +136,8 @@ category and controls. **Check** compiles it, **Run on Image…** opens it with 
 
 ## Settings
 
-Paint.MAC › Settings (⌘,). Interface sets how much the panels fade and the Paint.NET delete keys; Graphics shows the
+Paint.MAC › Settings (⌘,). Interface sets how much the panels fade and the Paint.NET delete keys; Canvas sets the
+size and background of new images, from presets up to 8K or a size of your own; Graphics shows the
 Metal device and the canvas cache per image; Plugins lists the loaded shader plugins and any errors.
 
 <table>
@@ -144,8 +146,8 @@ Metal device and the canvas cache per image; Plugins lists the loaded shader plu
     <td width="50%"><img src="images/settings-graphics.jpg" alt="Settings: Graphics"><br><sub>Graphics</sub></td>
   </tr>
   <tr>
+    <td><img src="images/settings-canvas.jpg" alt="Settings: Canvas, with the New images size presets"><br><sub>Canvas</sub></td>
     <td><img src="images/settings-plugins.jpg" alt="Settings: Plugins"><br><sub>Plugins</sub></td>
-    <td></td>
   </tr>
 </table>
 

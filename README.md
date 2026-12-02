@@ -14,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.4](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.4) (December 2, 2026): Object Select, Remove Object, Describe an Edit, Translate Text, Scan Document and more in AI Assist ([what's new](CHANGELOG.md#04--2026-12-02)) |
+| Latest version | [0.5](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.5) (December 2, 2026): new images start at Full HD, with a default size you choose in Settings › Canvas, from presets up to 8K ([what's new](CHANGELOG.md#05--2026-12-02)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -60,8 +60,9 @@ unzip it and drag **Paint.MAC** to Applications.
    [Updates](#updates)).
 
    <img src="docs/images/license-prompt.jpg" width="420" alt="The license prompt on first launch">
-3. **A blank 800 × 600 image** opens with the four floating panels around it, as Paint.NET starts. Open pictures
-   with File › Open (⌘O), by dropping them on the Dock icon, or from Finder's Open With menu.
+3. **A blank Full HD (1920 × 1080) image** opens with the four floating panels around it, as Paint.NET starts. Open pictures
+   with File › Open (⌘O), by dropping them on the Dock icon, or from Finder's Open With menu. Settings › Canvas ›
+   New images changes the size of new images, from presets up to 8K or a size of your own.
 4. **Panels fade** when the pointer isn't over them, and snap to the canvas edges and to each other. Close one with
    its button or toggle it with F5–F8 (or ⌘1–⌘4); Window › Reset Window Positions puts them back in the corners.
 

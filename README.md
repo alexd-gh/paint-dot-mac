@@ -12,22 +12,22 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | No release yet (first release in preparation) |
+| Latest version | [0.1](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.1) (December 2, 2026) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
 | Signing | Releases are signed with a Developer ID and notarized by Apple |
 | Author | [lxndrdndkv](https://github.com/lxndrdndkv) |
+| License | Freeware for personal, non-commercial use in the US; see [License](#license) |
 
 [Install](#install) · [First launch](#first-launch) · [Features](#features) · [Keyboard shortcuts](#keyboard-shortcuts) ·
 [Screenshots](#screenshots) · [Privacy](#privacy-and-files) · [Known limits](#known-limits) ·
-[Screenshot tour](docs/screenshots.md) · [Technical overview](docs/technical-overview.md) · [Release history](CHANGELOG.md)
+[Screenshot tour](docs/screenshots.md) · [Technical overview](docs/technical-overview.md) · [License](#license) ·
+[Release history](CHANGELOG.md)
 
 > Paint.MAC is not affiliated with, endorsed or sponsored by Paint.NET or dotPDN LLC.
 
 ## Install
-
-Once the first release is out:
 
 ```bash
 brew install --cask alexd-gh/tap/paintdotmac
@@ -52,9 +52,11 @@ unzip it and drag **Paint.MAC** to Applications.
 
 1. **Opens like any app.** Releases are signed with a Developer ID and notarized by Apple, so macOS opens Paint.MAC
    without a warning.
-2. **A blank 800 × 600 image** opens with the four floating panels around it, as Paint.NET starts. Open pictures
+2. **Accept the license.** The first launch shows the freeware license. Scroll to the end to turn on Accept;
+   Quit closes Paint.MAC. You're asked again only if the license terms change.
+3. **A blank 800 × 600 image** opens with the four floating panels around it, as Paint.NET starts. Open pictures
    with File › Open (⌘O), by dropping them on the Dock icon, or from Finder's Open With menu.
-3. **Panels fade** when the pointer isn't over them, and snap to the canvas edges and to each other. Close one with
+4. **Panels fade** when the pointer isn't over them, and snap to the canvas edges and to each other. Close one with
    its button or toggle it with F5–F8 (or ⌘1–⌘4); Window › Reset Window Positions puts them back in the corners.
 
 ## Features
@@ -224,6 +226,13 @@ How it works is in the [technical overview](docs/technical-overview.md).
 
 Found a problem or have an idea? [Open an issue](https://github.com/alexd-gh/paint-dot-mac/issues) with your macOS
 version, your Mac model and the Paint.MAC version shown in Paint.MAC › About Paint.MAC.
+
+## License
+
+Paint.MAC is freeware: free for personal, non-commercial use in the United States. It's provided as is, without
+warranty, and the author is not liable for any direct or indirect damage. It collects no personal information. The
+full text is in [LICENSE](LICENSE), on first launch and under Paint.MAC › About Paint.MAC › License…. The source code is not
+published or licensed.
 
 ## Release history
 

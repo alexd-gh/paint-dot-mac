@@ -1,20 +1,29 @@
-# Paint.MAC
+# <img src="docs/images/icon.png" width="44" align="top" alt=""> Paint.MAC
 
 **A native macOS raster image editor with Paint.NET's workflow.** One window for many images, floating Tools,
-History, Layers and Colors panels, all 19 tools, undoable history, layers with 14 blend modes and layer groups,
-13 adjustments and 48 effects, and hot-loaded GPU shader plugins. Built with Swift, AppKit and Metal.
+History, Layers and Colors panels, all 19 tools, unlimited undo, layers with 14 blend modes and layer groups,
+13 adjustments and 48 effects with live preview, and GPU shader plugins you can write in the app. Built for the Mac
+with Swift, AppKit and Metal.
 
 This repository holds Paint.MAC's release downloads, documentation and issue tracker. The app's source code is not
-published. The Homebrew cask lives in the shared tap [alexd-gh/homebrew-tap](https://github.com/alexd-gh/homebrew-tap).
+published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https://github.com/alexd-gh/homebrew-tap).
 
-> Not affiliated with Paint.NET or dotPDN LLC.
+![Paint.MAC: a layered image with the Tools, Colors, History and Layers panels](docs/images/main-window.jpg)
 
 | | |
 |---|---|
-| Latest version | No release yet |
+| Latest version | No release yet (first release in preparation) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
+| Graphics | Metal (every Mac that runs macOS 14 has it) |
+| Signing | Releases are signed with a Developer ID and notarized by Apple |
 | Author | [lxndrdndkv](https://github.com/lxndrdndkv) |
+
+[Install](#install) · [First launch](#first-launch) · [Features](#features) · [Keyboard shortcuts](#keyboard-shortcuts) ·
+[Screenshots](#screenshots) · [Privacy](#privacy-and-files) · [Known limits](#known-limits) ·
+[Screenshot tour](docs/screenshots.md) · [Technical overview](docs/technical-overview.md) · [Release history](CHANGELOG.md)
+
+> Paint.MAC is not affiliated with, endorsed or sponsored by Paint.NET or dotPDN LLC.
 
 ## Install
 
@@ -24,7 +33,11 @@ Once the first release is out:
 brew install --cask alexd-gh/tap/paintdotmac
 ```
 
-If Homebrew refuses to load a cask from an untrusted tap, trust the tap first with `brew trust alexd-gh/tap`.
+If Homebrew refuses to load a cask from an untrusted tap (Homebrew 7 and later), trust the tap first:
+
+```bash
+brew trust alexd-gh/tap
+```
 
 Without Homebrew, download `Paint.MAC-<version>.zip` from [Releases](https://github.com/alexd-gh/paint-dot-mac/releases),
 unzip it and drag **Paint.MAC** to Applications.
@@ -34,6 +47,183 @@ unzip it and drag **Paint.MAC** to Applications.
 | Update | `brew upgrade --cask paintdotmac` |
 | Uninstall | `brew uninstall --cask paintdotmac` |
 | Uninstall and delete settings and plugins | `brew uninstall --zap --cask paintdotmac` |
+
+## First launch
+
+1. **Opens like any app.** Releases are signed with a Developer ID and notarized by Apple, so macOS opens Paint.MAC
+   without a warning.
+2. **A blank 800 × 600 image** opens with the four floating panels around it, as Paint.NET starts. Open pictures
+   with File › Open (⌘O), by dropping them on the Dock icon, or from Finder's Open With menu.
+3. **Panels fade** when the pointer isn't over them, and snap to the canvas edges and to each other. Close one with
+   its button or toggle it with F5–F8 (or ⌘1–⌘4); Window › Reset Window Positions puts them back in the corners.
+
+## Features
+
+### Workspace
+
+- **One window, many images.** Every open image has a thumbnail at the top of the window, with `*` while it has
+  unsaved changes. Control-Tab and Control-Shift-Tab switch images; each keeps its own zoom and scroll position.
+- **Floating panels** for Tools, History, Layers and Colors that fade, snap and remember where you put them.
+- **The Tool Bar** under the title shows the options of the current tool, like Paint.NET's toolbar.
+- **Status bar** with the pointer position, selection size, image size and zoom; **rulers** in pixels, inches or
+  centimetres; a **pixel grid** at high zoom.
+- **Colors panel** with primary and secondary colours, hex entry and the 96-colour palette. **More »** widens it to
+  add RGB, HSV and alpha sliders; the compact form fits 13-inch screens. Palettes load and save as Paint.NET `.txt`
+  files.
+
+### Tools
+
+| Tool | Key | What it does |
+|---|---|---|
+| Rectangle Select, Lasso Select, Ellipse Select | S | Select by shape, with Replace, Union, Exclude, Intersect and Xor (⌘, ⌥ and right-drag shortcuts) |
+| Magic Wand | S | Select similar colours, with tolerance, contiguous or global flood, layer or image sampling |
+| Move Selected Pixels, Move Selection | M | Move, scale with handles and right-drag to rotate the pixels or only the outline |
+| Zoom, Pan | Z, H | Click or drag to zoom; drag to pan, or hold Space and drag with any tool |
+| Paint Bucket | F | Fill similar colours, with tolerance, fill style and blend mode |
+| Gradient | G | Linear, Linear Reflected, Linear Diamond, Radial, Conical and two spirals, in colour or transparency mode |
+| Paintbrush, Eraser, Pencil | B, E, P | Width, hardness, antialiasing, blend mode and fill style; pen pressure changes the width |
+| Color Picker | K | Sample a pixel or an area, from the layer or the whole image (⌘) |
+| Clone Stamp | L | ⌘-click a source, then paint |
+| Recolor | R | Replace the secondary colour with the primary within a tolerance |
+| Text | T | Live-edited text with font, size, bold, italic, underline and alignment until you commit it |
+| Line / Curve, Shapes | O | Lines with Bézier or spline handles, arrowheads and dashes; 20 shapes, outlined, filled or both, editable with handles until you commit |
+
+### Layers and history
+
+- **Every Layers menu command:** add, delete, duplicate, merge down, import from file, flip, rotate 180°,
+  Rotate / Zoom, move, go to, and Layer Properties (F4) with name, visibility, blend mode and opacity.
+- **14 blend modes:** Normal, Multiply, Additive, Color Burn, Color Dodge, Reflect, Glow, Overlay, Difference,
+  Negation, Lighten, Darken, Screen and Xor. The GPU canvas and the CPU that saves your file blend identically.
+- **Layer groups,** as in Paint.NET 6.0: Group Layer (⌘G), Ungroup (⌥⌘G) and Group Properties, with drag and drop
+  between groups.
+- **Unlimited undo.** The History panel lists every step; click one to go back to it, and redo from there.
+
+### Image menu, adjustments and effects
+
+- **Image:** Crop to Selection, Resize (Best Quality, Lanczos, Bilinear, Nearest Neighbor and Super Sampling, by
+  percentage or size), Canvas Size with an anchor, flips, rotations, Flatten, and Color Profile (assign or convert
+  sRGB, Display P3, Adobe RGB and ProPhoto RGB).
+- **13 adjustments:** Auto-Level, Black and White, Brightness / Contrast, Curves, Exposure, Highlights / Shadows,
+  Hue / Saturation, Invert Alpha, Invert Colors, Levels, Posterize, Sepia, Temperature and Tint.
+- **48 effects** in Paint.NET's nine submenus: Artistic, Blurs, Color, Distort, Noise, Object, Photo, Render and
+  Stylize. Every dialog previews live on the canvas, and Effects › Repeat (⌘F) runs the last one again.
+
+### Files
+
+| Format | Open | Save | Notes |
+|---|---|---|---|
+| Paint.MAC (.pmac) | ✓ | ✓ | Layers, groups, blend modes and colour profile; a documented zip of PNGs and JSON |
+| OpenRaster (.ora) | ✓ | ✓ | Layers, for exchange with Krita, MyPaint and GIMP |
+| PNG, JPEG, HEIC, AVIF, TIFF, BMP, GIF, TGA | ✓ | ✓ | Saved flattened; JPEG puts transparency on white |
+| DDS | ✓ | ✓ | Saved uncompressed |
+| WebP, JPEG XL, camera RAW and every other format macOS reads | ✓ | | |
+| Paint.NET (.pdn) | ✓ | | Best effort, with layers |
+
+Also: **Print** (⌘P), **File › Acquire** from a scanner or camera through Image Capture, and **Import from iPhone or
+iPad** with Continuity Camera. Embedded colour profiles are kept, and HDR images are tone-mapped on open.
+
+### Plugins
+
+Paint.NET's Windows plugins can't run on a Mac, so Paint.MAC has its own. **Effects › ShaderLab** edits a short
+Metal function with CodeLab-style comments that declare its controls (`@slider`, `@angle`, `@checkbox`, `@choice`,
+`@color`), runs it on the open image and saves it as a `.pmeffect` plugin. Plugins in
+`~/Library/Application Support/Paint.MAC/Effects` load without a restart, get the same generated dialog and live
+preview as the built-in effects, and appear under Effects › Plugins. Settings › Plugins lists any that fail to load.
+
+## Keyboard shortcuts
+
+Paint.NET's shortcuts, with ⌘ for Ctrl. Help › Keyboard Shortcuts lists them all, with a filter.
+
+| Shortcut | Action | Shortcut | Action |
+|---|---|---|---|
+| ⌘N, ⌘O, ⌘S | New, Open, Save | ⇧⌘S, ⌥⌘S | Save As, Save All |
+| ⌘Z, ⇧⌘Z or ⌘Y | Undo, Redo | ⌘A, ⌘D, ⌘I | Select All, Deselect, Invert Selection |
+| ⌘C, ⇧⌘C | Copy, Copy Flattened | ⌘V, ⇧⌘V, ⌥⌘V | Paste, into New Layer, into New Image |
+| ⌘+, ⌘−, ⌘B, ⌘0 | Zoom in, out, to window, actual size | ⌘', ⌥⌘R | Pixel grid, rulers |
+| ⌘R, ⇧⌘R | Resize, Canvas Size | ⇧⌘X, ⇧⌘F | Crop to Selection, Flatten |
+| ⇧⌘N, ⇧⌘D | Add New Layer, Duplicate Layer | ⌃⌘M, F4 | Merge Layer Down, Layer Properties |
+| ⌘G, ⌥⌘G | Group, Ungroup | ⌘F | Repeat last effect |
+| F5–F8 or ⌘1–⌘4 | Tools, History, Layers, Colors | ⌃Tab, ⌃⇧Tab | Next, previous image |
+| X | Swap primary and secondary colours | [ and ] | Brush smaller, larger |
+
+The letters in the [Tools](#tools) table pick a tool; pressing a letter again cycles through the tools that share it.
+In Settings › Interface, **Paint.NET delete keys** makes Delete fill the selection and Forward Delete erase it.
+
+## Screenshots
+
+Every window, with a caption, is in the [screenshot tour](docs/screenshots.md). The sample pictures were drawn for
+these screenshots, and the commit hashes in About are covered with a grey bar.
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/screenshots.md#selections"><img src="docs/images/magic-wand.jpg" alt="Magic Wand selection"></a><br><sub>Magic Wand selection</sub></td>
+    <td width="33%"><a href="docs/screenshots.md#shapes"><img src="docs/images/shapes-tool.jpg" alt="A shape with its handles"></a><br><sub>Shapes, editable until committed</sub></td>
+    <td width="33%"><a href="docs/screenshots.md#layer-properties"><img src="docs/images/layer-properties.jpg" alt="Layer Properties"></a><br><sub>Layer Properties</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots.md#adjustments"><img src="docs/images/adjust-curves.jpg" alt="Curves"></a><br><sub>Curves</sub></td>
+    <td><a href="docs/screenshots.md#adjustments"><img src="docs/images/adjust-hue-saturation.jpg" alt="Hue / Saturation"></a><br><sub>Hue / Saturation</sub></td>
+    <td><a href="docs/screenshots.md#effects"><img src="docs/images/effect-zoom-blur.jpg" alt="Zoom Blur"></a><br><sub>An effect dialog</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots.md#menus"><img src="docs/images/menu-adjustments.jpg" alt="Adjustments menu"></a><br><sub>Adjustments menu</sub></td>
+    <td><a href="docs/screenshots.md#menus"><img src="docs/images/menu-effects.jpg" alt="Effects menu"></a><br><sub>Effects menu</sub></td>
+    <td><a href="docs/screenshots.md#shaderlab"><img src="docs/images/shaderlab.jpg" alt="ShaderLab"></a><br><sub>ShaderLab</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots.md#new-image-and-resize"><img src="docs/images/new-image.jpg" alt="New Image"></a><br><sub>New Image</sub></td>
+    <td><a href="docs/screenshots.md#new-image-and-resize"><img src="docs/images/resize-image.jpg" alt="Resize Image"></a><br><sub>Resize Image</sub></td>
+    <td><a href="docs/screenshots.md#colors"><img src="docs/images/colors-more.jpg" alt="Colors panel with More"></a><br><sub>Colors, with More</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots.md#settings"><img src="docs/images/settings-interface.jpg" alt="Settings"></a><br><sub>Settings</sub></td>
+    <td><a href="docs/screenshots.md#keyboard-shortcuts"><img src="docs/images/keyboard-shortcuts.jpg" alt="Keyboard Shortcuts"></a><br><sub>Keyboard Shortcuts</sub></td>
+    <td><a href="docs/screenshots.md#about"><img src="docs/images/about.jpg" alt="About Paint.MAC"></a><br><sub>About</sub></td>
+  </tr>
+</table>
+
+## Privacy and files
+
+Paint.MAC has **no network access, telemetry, analytics or accounts**. It never connects to the internet; Help ›
+Paint.MAC on GitHub opens this page in your browser.
+
+| Access | When | Why |
+|---|---|---|
+| Files you open or save | When you choose them | Standard macOS open and save panels |
+| Clipboard | When you paste, and when File › New checks the clipboard image's size | macOS may ask once whether Paint.MAC can paste from another app |
+| Camera or scanner | Only through File › Acquire | Handled by macOS (Image Capture, Continuity Camera) |
+
+**Files it writes:**
+
+| Location | Contents |
+|---|---|
+| `~/Library/Preferences/com.region03.paintdotmac.plist` | Settings, panel positions and visibility, the last New Image size, the Colors panel's More state |
+| `~/Library/Application Support/Paint.MAC/Effects/` | Your `.pmeffect` shader plugins |
+| `~/Library/Saved Application State/com.region03.paintdotmac.savedState` | Window state kept by macOS |
+
+`brew uninstall --zap` deletes all three.
+
+## Known limits
+
+Paint.MAC aims at Paint.NET 5.2's feature set; this is where it differs today.
+
+- **Effects are approximations.** The 48 effects follow Paint.NET's controls and behaviour but are clean-room
+  implementations, so their output isn't pixel-identical. They run on the CPU, in parallel, with a live preview.
+- **8 bits per channel.** Layers are 8-bit RGBA (compositing is 32-bit floating point). HDR images are tone-mapped to
+  standard range on open.
+- **WebP and JPEG XL** open but can't be saved, JPEG XR isn't supported (macOS has no codec), and DDS is saved
+  uncompressed.
+- **Paint.NET .pdn files** open on a best-effort basis; save them as .pmac or OpenRaster to keep the layers.
+- **Not yet:** re-editing a gradient or rectangle selection after release, moving the caret inside text, a histogram
+  in Levels, reordering image thumbnails, text, mask and adjustment layers (Paint.NET 6.0), and native Swift
+  plugins.
+
+How it works is in the [technical overview](docs/technical-overview.md).
+
+## Support
+
+Found a problem or have an idea? [Open an issue](https://github.com/alexd-gh/paint-dot-mac/issues) with your macOS
+version, your Mac model and the Paint.MAC version shown in Paint.MAC › About Paint.MAC.
 
 ## Release history
 

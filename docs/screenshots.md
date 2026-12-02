@@ -1,0 +1,136 @@
+# Screenshots
+
+A tour of Paint.MAC's windows, taken on a MacBook Pro in dark mode with a development build ahead of the first
+release. The sample pictures were drawn for these screenshots. The commit hashes in About are covered with a grey
+bar; everything else is as the app shows it.
+
+[Workspace](#workspace) · [Selections](#selections) · [Shapes](#shapes) · [Layer properties](#layer-properties) ·
+[Menus](#menus) · [Adjustments](#adjustments) · [Effects](#effects) · [New image and resize](#new-image-and-resize) ·
+[Colors](#colors) · [ShaderLab](#shaderlab) · [Settings](#settings) · [Keyboard shortcuts](#keyboard-shortcuts) ·
+[About](#about)
+
+Back to the [README](../README.md) · [Technical overview](technical-overview.md)
+
+## Workspace
+
+One window holds every open image, with their thumbnails at the top right. The Tool Bar under the title shows the
+current tool's options (here the Paintbrush), and the four floating panels sit in the corners of the canvas: Tools
+top left, Colors bottom left, History top right and Layers bottom right. This image has seven layers; three are in
+the **Landscape** group, **Sun glow** uses the Screen blend mode and **Vignette** uses Multiply.
+
+![The Paint.MAC window with a layered image](images/main-window.jpg)
+
+## Selections
+
+The Magic Wand selected the red circle, then a ⌘-click added the blue square (Union). The Tool Bar has the five
+selection modes, contiguous or global flood, the tolerance and whether to sample the layer or the whole image. The
+status bar shows the selection's size, 660 × 380, and every selection step is in History.
+
+![Magic Wand selection of two shapes](images/magic-wand.jpg)
+
+## Shapes
+
+Shapes stay editable until you commit them: drag the handles to resize, change the options in the Tool Bar, then
+press Return or click outside. There are 20 shapes, drawn as an outline, filled, or both.
+
+<table>
+  <tr>
+    <td width="62%"><img src="images/shapes-tool.jpg" alt="A star shape with its handles"><br><sub>A 5-point star with its handles</sub></td>
+    <td width="38%"><img src="images/shapes-menu.jpg" alt="The shape menu"><br><sub>The shape menu</sub></td>
+  </tr>
+</table>
+
+## Layer properties
+
+Layers › Layer Properties (F4) sets the name, visibility, blend mode and opacity, previewed
+on the canvas as you change them. Opacity runs from 0 to 255, as in Paint.NET.
+
+![Layer Properties with the Screen blend mode](images/layer-properties.jpg)
+
+## Menus
+
+Paint.NET's menus, with ⌘ for Ctrl. Adjustments has all 13; Effects has the 48 effects in nine submenus, ShaderLab,
+and a Plugins submenu for your own shader effects.
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/menu-adjustments.jpg" alt="Adjustments menu"><br><sub>Adjustments</sub></td>
+    <td width="50%"><img src="images/menu-effects.jpg" alt="Effects menu with the Blurs submenu"><br><sub>Effects › Blurs</sub></td>
+  </tr>
+</table>
+
+## Adjustments
+
+Every adjustment opens a dialog over the canvas and previews live on the image. Curves edits the luminosity or each
+RGB channel with draggable points; Hue / Saturation shifts hue, saturation and lightness, each with its own reset
+button.
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/adjust-curves.jpg" alt="Curves"><br><sub>Curves with an S-curve</sub></td>
+    <td width="50%"><img src="images/adjust-hue-saturation.jpg" alt="Hue / Saturation"><br><sub>Hue / Saturation</sub></td>
+  </tr>
+</table>
+
+## Effects
+
+Effect dialogs are generated from each effect's controls (sliders, angles, check boxes, choices and colours) and preview live. Zoom Blur has an amount and a centre point.
+
+![Zoom Blur dialog](images/effect-zoom-blur.jpg)
+
+## New image and resize
+
+File › New proposes the size of the image on the clipboard, as Paint.NET does, or else the last size you used, and
+shows the memory the image needs. Image › Resize works by percentage or absolute size with five resampling methods.
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/new-image.jpg" alt="New Image"><br><sub>New Image</sub></td>
+    <td width="50%"><img src="images/resize-image.jpg" alt="Resize Image"><br><sub>Resize Image</sub></td>
+  </tr>
+</table>
+
+## Colors
+
+The compact Colors panel (in the [workspace](#workspace) picture) has the primary and secondary colours, swap and
+reset, the hex value, the Palette menu and the 96-colour palette. **More »** widens it with RGB, HSV and alpha
+sliders and fields; **« Less** folds them away again, and Paint.MAC remembers which you chose.
+
+![Colors panel with More](images/colors-more.jpg)
+
+## ShaderLab
+
+Effects › ShaderLab edits a GPU effect: a Metal `pm_effect` function with header comments that declare its name,
+category and controls. **Check** compiles it, **Run on Image…** opens it with the standard effect dialog, and
+**Save as Plugin** stores it as a `.pmeffect` file that loads at once under Effects › Plugins.
+
+![ShaderLab with the Duotone example](images/shaderlab.jpg)
+
+## Settings
+
+Paint.MAC › Settings (⌘,). Interface sets how much the panels fade and the Paint.NET delete keys; Graphics shows the
+Metal device and the canvas cache per image; Plugins lists the loaded shader plugins and any errors.
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/settings-interface.jpg" alt="Settings: Interface"><br><sub>Interface</sub></td>
+    <td width="50%"><img src="images/settings-graphics.jpg" alt="Settings: Graphics"><br><sub>Graphics</sub></td>
+  </tr>
+  <tr>
+    <td><img src="images/settings-plugins.jpg" alt="Settings: Plugins"><br><sub>Plugins</sub></td>
+    <td></td>
+  </tr>
+</table>
+
+## Keyboard shortcuts
+
+Help › Keyboard Shortcuts lists every tool key and menu shortcut, with a filter.
+
+![Keyboard Shortcuts](images/keyboard-shortcuts.jpg)
+
+## About
+
+Paint.MAC › About Paint.MAC (also Help › What's New) shows the version and build, the author, a link to this page
+and the changes in this build. **Copy** puts it all on the clipboard for a bug report.
+
+![About Paint.MAC](images/about.jpg)

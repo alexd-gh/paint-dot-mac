@@ -70,6 +70,18 @@ and a Plugins submenu for your own shader effects.
   </tr>
 </table>
 
+## AI Assist
+
+On-device commands built on Apple's Vision and Core Image models, in their own menu: selections of the subject,
+people, faces and text, Live Text, photo fixes, and layer commands such as Remove Background. Nothing leaves the Mac.
+
+<table>
+  <tr>
+    <td width="40%"><img src="images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist</sub></td>
+    <td width="60%"><img src="images/select-subject.jpg" alt="Select Subject around the subject of a photo"><br><sub>Select Subject</sub></td>
+  </tr>
+</table>
+
 ## Adjustments
 
 Every adjustment opens a dialog over the canvas and previews live on the image. Curves edits the luminosity or each

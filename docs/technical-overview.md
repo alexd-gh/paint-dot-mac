@@ -24,14 +24,14 @@ To see each window, take the [screenshot tour](screenshots.md).
 |---|---|
 | Language and UI | Swift, AppKit for windows, panels and menus, SwiftUI for dialogs and Settings |
 | Graphics | Metal for the canvas, the layer compositor and shader plugins |
-| Dependencies | None outside macOS: Apple's frameworks only (AppKit, Metal, ImageIO, CoreText, ColorSync, Compression) |
+| Dependencies | None outside macOS: Apple's frameworks only (AppKit, Metal, ImageIO, CoreText, ColorSync, Compression, Vision, Core Image) |
 | Requirements | macOS 14 Sonoma or later; one universal binary for Apple silicon and Intel |
 | Process model | One app process; no helpers, background agents or login items |
 | Network | Only the update check: one HTTPS request to GitHub's API when you check, or once a day if you opted in |
 
-The app is split into four parts: a **core** that holds documents, layers, history, selections, tools' pixel work and
+The app is split into five parts: a **core** that holds documents, layers, history, selections, tools' pixel work and
 the 61 adjustments and effects, with no user interface; a **renderer** that draws the canvas with Metal; **codecs**
-that read and write files; and the **app** itself, with the window, panels, Tool Bar, menus and dialogs.
+that read and write files; an **on-device AI** part that wraps Apple's Vision and Core Image models; and the **app** itself, with the window, panels, Tool Bar, menus and dialogs.
 
 ## Images, layers and tiles
 
@@ -89,6 +89,16 @@ Paint.NET. History lives in memory and isn't saved with the file.
   as one history step; Cancel restores the layer.
 - **Clean-room implementations.** The effects reproduce Paint.NET's behaviour and controls from its documentation,
   not its code, so results are close but not pixel-identical.
+
+## AI Assist
+
+- **On-device only.** Subject, people, face and text detection use Apple's Vision framework; Auto Enhance uses Core
+  Image's automatic adjustments. The models ship with macOS, so nothing is downloaded, and no image leaves the Mac.
+- **Soft selections.** Vision's masks become Paint.MAC's ordinary soft-edged selections, combined with the current one
+  through the Tool Bar's selection mode, so every selection command and tool works on them afterwards.
+- **What it analyses.** Selection commands look at the image as shown (all visible layers); Remove Background, New
+  Layer from Subject and Pixelate Faces change only the active layer, as one undoable step.
+- **Live Text** copies recognised text as plain text, or only the lines inside the selection.
 
 ## Shader plugins
 

@@ -2,7 +2,8 @@
 
 **A native macOS raster image editor with Paint.NET's workflow.** One window for many images, floating Tools,
 History, Layers and Colors panels, all 19 tools, unlimited undo, layers with 14 blend modes and layer groups,
-13 adjustments and 48 effects with live preview, and GPU shader plugins you can write in the app. Built for the Mac
+13 adjustments and 48 effects with live preview, GPU shader plugins you can write in the app, and an AI Assist menu
+that selects subjects, people, faces and text and removes backgrounds on your Mac. Built for the Mac
 with Swift, AppKit and Metal.
 
 This repository holds Paint.MAC's release downloads, documentation and issue tracker. The app's source code is not
@@ -12,7 +13,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.2](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.2) (December 2, 2026): Check for Updates and opt-in daily checks ([what's new](CHANGELOG.md#02--2026-12-02)) |
+| Latest version | [0.3](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.3) (December 2, 2026): the AI Assist menu, with Select Subject, Remove Background and Live Text on your Mac ([what's new](CHANGELOG.md#03--2026-12-02)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -114,6 +115,26 @@ unzip it and drag **Paint.MAC** to Applications.
 - **48 effects** in Paint.NET's nine submenus: Artistic, Blurs, Color, Distort, Noise, Object, Photo, Render and
   Stylize. Every dialog previews live on the canvas, and Effects › Repeat (⌘F) runs the last one again.
 
+### AI Assist
+
+Everything in the **AI Assist** menu runs on Apple's built-in Vision and Core Image models, on your Mac. Nothing is
+downloaded or uploaded, and there's no account. Paint.NET has no equivalent, so these commands have their own menu
+and the others keep Paint.NET's layout.
+
+- **Select:** Select Subject (⌥⌘A), Select People, Select Faces and Select Text. Selections are soft-edged and follow
+  the Tool Bar's selection mode, so you can add to or subtract from what you have.
+- **Live Text:** Copy Text (⌥⌘T) copies the text in the image, or only the words inside the selection.
+- **Photo:** Auto Enhance (exposure, colour and contrast in one step, with optional red-eye removal), Straighten
+  (levels a tilted horizon) and Suggest Crop (selects what people will look at).
+- **Layer:** Remove Background, New Layer from Subject, and Pixelate Faces for sharing screenshots and photos.
+
+<table>
+  <tr>
+    <td width="40%"><img src="docs/images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist menu</sub></td>
+    <td width="60%"><img src="docs/images/select-subject.jpg" alt="Select Subject around the subject of a photo"><br><sub>Select Subject</sub></td>
+  </tr>
+</table>
+
 ### Files
 
 | Format | Open | Save | Notes |
@@ -207,7 +228,8 @@ these screenshots, and the commit hashes in About are covered with a grey bar.
 
 ## Privacy and files
 
-Paint.MAC has **no telemetry, analytics or accounts**. Its only network request is the update check, made when you
+Paint.MAC has **no telemetry, analytics or accounts**. AI Assist runs on your Mac and sends nothing anywhere. Its
+only network request is the update check, made when you
 choose Check for Updates or, if you turned it on, once a day. Help › Paint.MAC on GitHub opens this page in your
 browser.
 

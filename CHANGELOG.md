@@ -2,6 +2,24 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.3 — 2026-12-02
+
+A new **AI Assist** menu, between Layers and Adjustments. Everything in it runs on Apple's built-in Vision and Core
+Image models on your Mac: nothing is downloaded or uploaded, and there's no account.
+
+- **Select Subject** (⌥⌘A), **Select People** and **Select Faces** make soft-edged selections that follow the Tool
+  Bar's selection mode, so you can add to or subtract from what you have.
+- **Live Text.** **Copy Text** (⌥⌘T) copies the text in the image, or only the words inside your selection.
+  **Select Text** selects every line of text, ready to blur or redact.
+- **Photo fixes.** **Auto Enhance** fixes exposure, colour and contrast in one step, with optional red-eye removal.
+  **Straighten** levels a tilted horizon and can crop the empty corners. **Suggest Crop** selects what people will
+  look at.
+- **Layers.** **Remove Background** keeps only the subject of the active layer, **New Layer from Subject** copies it
+  onto a new layer, and **Pixelate Faces** hides every face, for sharing screenshots and photos.
+
+Edit, Image, Layers and Adjustments keep only Paint.NET's own commands. AI Assist needs macOS 14 Sonoma, like the
+rest of Paint.MAC.
+
 ## 0.2 — 2026-12-02
 
 Paint.MAC can now tell you when a new version is out.

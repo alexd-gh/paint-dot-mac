@@ -12,7 +12,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.1.1](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.1.1) (December 2, 2026): fixes for the first-run license prompt ([what's new](CHANGELOG.md#011--2026-12-02)) |
+| Latest version | [0.2](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.2) (December 2, 2026): Check for Updates and opt-in daily checks ([what's new](CHANGELOG.md#02--2026-12-02)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -53,7 +53,9 @@ unzip it and drag **Paint.MAC** to Applications.
 1. **Opens like any app.** Releases are signed with a Developer ID and notarized by Apple, so macOS opens Paint.MAC
    without a warning.
 2. **Accept the license.** The first launch shows the freeware license. Scroll to the end to turn on Accept;
-   Quit closes Paint.MAC. You're asked again only if the license terms change.
+   Quit closes Paint.MAC. You're asked again only if the license terms change. Tick **Check for updates
+   automatically** there if you'd like a daily check for new versions (it's off unless you do; see
+   [Updates](#updates)).
 
    <img src="docs/images/license-prompt.jpg" width="420" alt="The license prompt on first launch">
 3. **A blank 800 × 600 image** opens with the four floating panels around it, as Paint.NET starts. Open pictures
@@ -134,6 +136,18 @@ Metal function with CodeLab-style comments that declare its controls (`@slider`,
 `~/Library/Application Support/Paint.MAC/Effects` load without a restart, get the same generated dialog and live
 preview as the built-in effects, and appear under Effects › Plugins. Settings › Plugins lists any that fail to load.
 
+### Updates
+
+- **Check for Updates** (Paint.MAC menu) asks GitHub for the latest release and shows what's new. Installed with
+  Homebrew? **Update in Terminal** runs `brew upgrade --cask paintdotmac` for you. Downloaded? **Download** opens the
+  release. Skip a version or be reminded later.
+- **Automatic checks are opt-in:** once a day, with a bar under the window title when a new version is out. Turn
+  them on with the box on the first-run license prompt or in **Settings › Updates**. About shows when Paint.MAC
+  last checked, or that an update is available.
+- A check sends nothing about you or your Mac (see [Privacy](#privacy-and-files)).
+
+<img src="docs/images/update-bar.jpg" alt="The update bar under the window title">
+
 ## Keyboard shortcuts
 
 Paint.NET's shortcuts, with ⌘ for Ctrl. Help › Keyboard Shortcuts lists them all, with a filter.
@@ -184,24 +198,32 @@ these screenshots, and the commit hashes in About are covered with a grey bar.
     <td><a href="docs/screenshots.md#keyboard-shortcuts"><img src="docs/images/keyboard-shortcuts.jpg" alt="Keyboard Shortcuts"></a><br><sub>Keyboard Shortcuts</sub></td>
     <td><a href="docs/screenshots.md#about"><img src="docs/images/about.jpg" alt="About Paint.MAC"></a><br><sub>About</sub></td>
   </tr>
+  <tr>
+    <td><a href="docs/screenshots.md#updates"><img src="docs/images/update-window.jpg" alt="Software Update"></a><br><sub>Software Update</sub></td>
+    <td><a href="docs/screenshots.md#updates"><img src="docs/images/settings-updates.jpg" alt="Settings: Updates"></a><br><sub>Settings › Updates</sub></td>
+    <td><a href="docs/screenshots.md#first-launch"><img src="docs/images/license-prompt.jpg" alt="License prompt"></a><br><sub>First launch</sub></td>
+  </tr>
 </table>
 
 ## Privacy and files
 
-Paint.MAC has **no network access, telemetry, analytics or accounts**. It never connects to the internet; Help ›
-Paint.MAC on GitHub opens this page in your browser.
+Paint.MAC has **no telemetry, analytics or accounts**. Its only network request is the update check, made when you
+choose Check for Updates or, if you turned it on, once a day. Help › Paint.MAC on GitHub opens this page in your
+browser.
 
 | Access | When | Why |
 |---|---|---|
 | Files you open or save | When you choose them | Standard macOS open and save panels |
 | Clipboard | When you paste, and when File › New checks the clipboard image's size | macOS may ask once whether Paint.MAC can paste from another app |
 | Camera or scanner | Only through File › Acquire | Handled by macOS (Image Capture, Continuity Camera) |
+| Network (updates) | Only when you choose Check for Updates, or once a day if you switch on **Check for updates automatically** (off unless you tick it) | Asks GitHub's public API for the latest release of this repository. No account, identifier or details about your Mac are sent; GitHub sees your IP address, as with any download |
+| Terminal | Only when you click **Update in Terminal** (Homebrew installs) | Opens Terminal with `brew upgrade --cask alexd-gh/tap/paintdotmac`, so you see every step |
 
 **Files it writes:**
 
 | Location | Contents |
 |---|---|
-| `~/Library/Preferences/com.region03.paintdotmac.plist` | Settings, panel positions and visibility, the last New Image size, the Colors panel's More state |
+| `~/Library/Preferences/com.region03.paintdotmac.plist` | Settings, panel positions and visibility, the last New Image size, the Colors panel's More state, license acceptance, update choices (automatic checks, last check, skipped version) and the last release seen |
 | `~/Library/Application Support/Paint.MAC/Effects/` | Your `.pmeffect` shader plugins |
 | `~/Library/Saved Application State/com.region03.paintdotmac.savedState` | Window state kept by macOS |
 

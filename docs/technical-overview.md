@@ -13,6 +13,7 @@ To see each window, take the [screenshot tour](screenshots.md).
 - [Shader plugins](#shader-plugins)
 - [Files and colour](#files-and-colour)
 - [The .pmac format](#the-pmac-format)
+- [Updates](#updates)
 - [Data stored on your Mac](#data-stored-on-your-mac)
 - [Packaging, signing and versions](#packaging-signing-and-versions)
 - [Mapping to Paint.NET](#mapping-to-paintnet)
@@ -26,7 +27,7 @@ To see each window, take the [screenshot tour](screenshots.md).
 | Dependencies | None outside macOS: Apple's frameworks only (AppKit, Metal, ImageIO, CoreText, ColorSync, Compression) |
 | Requirements | macOS 14 Sonoma or later; one universal binary for Apple silicon and Intel |
 | Process model | One app process; no helpers, background agents or login items |
-| Network | None. The app makes no network connections |
+| Network | Only the update check: one HTTPS request to GitHub's API when you check, or once a day if you opted in |
 
 The app is split into four parts: a **core** that holds documents, layers, history, selections, tools' pixel work and
 the 61 adjustments and effects, with no user interface; a **renderer** that draws the canvas with Metal; **codecs**
@@ -128,15 +129,32 @@ A `.pmac` file is a zip archive, documented so that other tools can read it:
 Blend mode names are `normal`, `multiply`, `additive`, `colorBurn`, `colorDodge`, `reflect`, `glow`, `overlay`,
 `difference`, `negation`, `lighten`, `darken`, `screen` and `xor`.
 
+## Updates
+
+- **One request:** `GET https://api.github.com/repos/alexd-gh/paint-dot-mac/releases/latest`, with a generic user
+  agent and no account, cookies or identifier (an ephemeral session, nothing cached on disk by the system).
+- **When:** whenever you choose Check for Updates (Paint.MAC menu, Settings › Updates, About), and, only if you
+  ticked the box on the license prompt or turned it on in Settings, once a day: 20 seconds after launch and then
+  hourly, each time only if the last check was a day or more ago.
+- **Free repeat checks:** Paint.MAC keeps the answer and GitHub's ETag, so a repeat check gets "304 Not Modified",
+  which doesn't count against GitHub's limit of 60 anonymous requests an hour per network.
+- **Comparing versions:** release numbers compare part by part as numbers (0.10 is newer than 0.9). Only releases
+  on github.com with a numeric tag are accepted.
+- **How it updates:** a copy in `/Applications` (or `~/Applications`) with Homebrew's `Caskroom/paintdotmac`
+  folder is a Homebrew install: **Update in Terminal** writes a small `.command` script to the temporary folder and
+  opens it in Terminal, which runs `brew upgrade --cask alexd-gh/tap/paintdotmac`; Homebrew quits Paint.MAC,
+  replaces it and reopens it. Any other copy gets **Download**, which opens the release page. Paint.MAC never
+  downloads or installs anything itself.
+
 ## Data stored on your Mac
 
 | Location | Contents |
 |---|---|
-| `~/Library/Preferences/com.region03.paintdotmac.plist` | Settings (panel fading, delete keys, canvas shadow and checkerboard, GPU cache), panel positions and visibility, rulers, pixel grid and units, the last New Image size, the Colors panel's More state |
+| `~/Library/Preferences/com.region03.paintdotmac.plist` | Settings (panel fading, delete keys, canvas shadow and checkerboard, GPU cache), panel positions and visibility, rulers, pixel grid and units, the last New Image size, the Colors panel's More state, license acceptance, update choices (automatic checks, last check, skipped version) and the last release seen with its ETag |
 | `~/Library/Application Support/Paint.MAC/Effects/` | Your shader plugins |
 | `~/Library/Saved Application State/com.region03.paintdotmac.savedState` | Window state kept by macOS |
 
-Nothing else is written outside the files you save. Settings from development builds under the old identifier
+Nothing else is written outside the files you save, apart from the temporary script **Update in Terminal** hands to Terminal. Settings from development builds under the old identifier
 (`dev.paintmac.PaintMAC`) are copied over once on first launch.
 
 ## Packaging, signing and versions

@@ -2,6 +2,18 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.2 — 2026-12-02
+
+Paint.MAC can now tell you when a new version is out.
+
+- **Check for Updates.** Paint.MAC › Check for Updates… shows whether a newer release is available, with what's
+  new. Installed with Homebrew? **Update in Terminal** runs `brew upgrade --cask` for you; otherwise **Download**
+  opens the release. Skip a version or be reminded later.
+- **Automatic checks are opt-in.** Once a day, with a bar under the window title when a new version is out. New
+  installs get an unticked box on the first-run license prompt; if you already have Paint.MAC, turn it on in
+  **Settings › Updates**. A check sends nothing about you or your Mac.
+- **About** shows when Paint.MAC last checked, or that an update is available.
+
 ## 0.1.1 — 2026-12-02
 
 Fixes for the first-run license prompt.

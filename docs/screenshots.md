@@ -1,14 +1,15 @@
 # Screenshots
 
-A tour of Paint.MAC's windows, taken on a MacBook Pro in dark mode. The license and About screenshots are from
-release 0.1; the others are from a development build just before it, which looks the same. The sample pictures were
-drawn for these screenshots. The commit hashes in About are covered with a grey
+A tour of Paint.MAC's windows, taken on a MacBook Pro in dark mode. The license, update and About screenshots are
+from release 0.2 (run as 0.1.1 so that it finds 0.2 as an update); the others are from a development build just
+before 0.1, which looks the same. The sample pictures were
+drawn for these screenshots. The commit labels in About are covered with a grey
 bar; everything else is as the app shows it.
 
 [First launch](#first-launch) · [Workspace](#workspace) · [Selections](#selections) · [Shapes](#shapes) · [Layer properties](#layer-properties) ·
 [Menus](#menus) · [Adjustments](#adjustments) · [Effects](#effects) · [New image and resize](#new-image-and-resize) ·
 [Colors](#colors) · [ShaderLab](#shaderlab) · [Settings](#settings) · [Keyboard shortcuts](#keyboard-shortcuts) ·
-[About](#about)
+[Updates](#updates) · [About](#about)
 
 Back to the [README](../README.md) · [Technical overview](technical-overview.md)
 
@@ -16,7 +17,8 @@ Back to the [README](../README.md) · [Technical overview](technical-overview.md
 
 The first launch shows the freeware license before anything else; the workspace stays hidden until you answer.
 **Accept** turns on once you've scrolled to the end of the text, and **Quit** (or Escape) closes Paint.MAC. You're
-asked again only if the license terms change.
+asked again only if the license terms change. The **Check for updates automatically** box below the text is off
+unless you tick it.
 
 ![The license prompt on first launch](images/license-prompt.jpg)
 
@@ -137,10 +139,26 @@ Help › Keyboard Shortcuts lists every tool key and menu shortcut, with a filte
 
 ![Keyboard Shortcuts](images/keyboard-shortcuts.jpg)
 
+## Updates
+
+With automatic checks on, a bar under the title announces a new release once a day; **Update…** opens Software
+Update, **Later** hides the bar until the next check. Paint.MAC › Check for Updates… opens the same window at any
+time: what's new, how to update (Homebrew installs get **Update in Terminal**, others **Download**), **Skip This
+Version** and **Remind Me Later**. Settings › Updates turns the daily check on or off and checks now.
+
+![The update bar under the window title](images/update-bar.jpg)
+
+<table>
+  <tr>
+    <td width="47%"><img src="images/update-window.jpg" alt="Software Update with release notes"><br><sub>Software Update</sub></td>
+    <td width="53%"><img src="images/settings-updates.jpg" alt="Settings: Updates"><br><sub>Settings › Updates</sub></td>
+  </tr>
+</table>
+
 ## About
 
-Paint.MAC › About Paint.MAC (also Help › What's New) shows the version and build, the author, a link to this page
-and the changes in this build. **Copy** puts it all on the clipboard for a bug report, and **License…** shows the
+Paint.MAC › About Paint.MAC (also Help › What's New) shows the version and build, the author, a link to this page,
+whether an update is available (or when Paint.MAC last checked) and the changes in this build. **Copy** puts it all on the clipboard for a bug report, and **License…** shows the
 license again, with when you accepted it.
 
 <table>

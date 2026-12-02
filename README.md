@@ -54,6 +54,8 @@ unzip it and drag **Paint.MAC** to Applications.
    without a warning.
 2. **Accept the license.** The first launch shows the freeware license. Scroll to the end to turn on Accept;
    Quit closes Paint.MAC. You're asked again only if the license terms change.
+
+   <img src="docs/images/license-prompt.jpg" width="420" alt="The license prompt on first launch">
 3. **A blank 800 × 600 image** opens with the four floating panels around it, as Paint.NET starts. Open pictures
    with File › Open (⌘O), by dropping them on the Dock icon, or from Finder's Open With menu.
 4. **Panels fade** when the pointer isn't over them, and snap to the canvas edges and to each other. Close one with

@@ -1,15 +1,24 @@
 # Screenshots
 
-A tour of Paint.MAC's windows, taken on a MacBook Pro in dark mode with a development build ahead of the first
-release. The sample pictures were drawn for these screenshots. The commit hashes in About are covered with a grey
+A tour of Paint.MAC's windows, taken on a MacBook Pro in dark mode. The license and About screenshots are from
+release 0.1; the others are from a development build just before it, which looks the same. The sample pictures were
+drawn for these screenshots. The commit hashes in About are covered with a grey
 bar; everything else is as the app shows it.
 
-[Workspace](#workspace) · [Selections](#selections) · [Shapes](#shapes) · [Layer properties](#layer-properties) ·
+[First launch](#first-launch) · [Workspace](#workspace) · [Selections](#selections) · [Shapes](#shapes) · [Layer properties](#layer-properties) ·
 [Menus](#menus) · [Adjustments](#adjustments) · [Effects](#effects) · [New image and resize](#new-image-and-resize) ·
 [Colors](#colors) · [ShaderLab](#shaderlab) · [Settings](#settings) · [Keyboard shortcuts](#keyboard-shortcuts) ·
 [About](#about)
 
 Back to the [README](../README.md) · [Technical overview](technical-overview.md)
+
+## First launch
+
+The first launch shows the freeware license before anything else; the workspace stays hidden until you answer.
+**Accept** turns on once you've scrolled to the end of the text, and **Quit** (or Escape) closes Paint.MAC. You're
+asked again only if the license terms change.
+
+![The license prompt on first launch](images/license-prompt.jpg)
 
 ## Workspace
 
@@ -131,6 +140,12 @@ Help › Keyboard Shortcuts lists every tool key and menu shortcut, with a filte
 ## About
 
 Paint.MAC › About Paint.MAC (also Help › What's New) shows the version and build, the author, a link to this page
-and the changes in this build. **Copy** puts it all on the clipboard for a bug report.
+and the changes in this build. **Copy** puts it all on the clipboard for a bug report, and **License…** shows the
+license again, with when you accepted it.
 
-![About Paint.MAC](images/about.jpg)
+<table>
+  <tr>
+    <td width="50%"><img src="images/about.jpg" alt="About Paint.MAC"><br><sub>About Paint.MAC</sub></td>
+    <td width="50%"><img src="images/license.jpg" alt="The License sheet in About"><br><sub>About › License…</sub></td>
+  </tr>
+</table>

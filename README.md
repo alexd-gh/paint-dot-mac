@@ -14,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.9](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.9) (December 3, 2026): movable dialogs with a Preview switch, a tidier AI Assist menu and eight new optional AI models ([what's new](CHANGELOG.md#09--2026-12-03)) |
+| Latest version | [0.9.1](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.9.1) (December 3, 2026): a narrower Downloaded Models menu. 0.9 added movable dialogs with a Preview switch, a tidier AI Assist menu and eight new optional AI models ([what's new](CHANGELOG.md#091--2026-12-03)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |

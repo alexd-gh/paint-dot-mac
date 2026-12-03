@@ -2,6 +2,12 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.9.1 — 2026-12-03
+
+- **A narrower Downloaded Models menu.** Each row's badge now shows the model's short name and size, or a tick once
+  it's installed ("SAM 2.1 · 94 MB", "Real-ESRGAN ✓"), and the no-warranty note wraps onto two lines, so the menu is
+  about a third narrower without the wide gap between commands and models.
+
 ## 0.9 — 2026-12-03
 
 Movable dialogs with a Preview switch, a tidier AI Assist menu, and eight new optional AI models.

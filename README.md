@@ -24,7 +24,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 [Install](#install) · [First launch](#first-launch) · [Features](#features) · [Keyboard shortcuts](#keyboard-shortcuts) ·
 [Screenshots](#screenshots) · [Privacy](#privacy-and-files) · [Known limits](#known-limits) ·
-[Screenshot tour](docs/screenshots.md) · [Technical overview](docs/technical-overview.md) · [License](#license) ·
+[Screenshot tour](docs/screenshots.md) · [Technical overview](docs/technical-overview.md) · [.pmac format](docs/pmac-format.md) · [License](#license) ·
 [Release history](CHANGELOG.md)
 
 > Paint.MAC is not affiliated with, endorsed or sponsored by Paint.NET or dotPDN LLC.
@@ -170,7 +170,7 @@ check results before you save, or turn it off in the menu or in Settings › AI 
 
 | Format | Open | Save | Notes |
 |---|---|---|---|
-| Paint.MAC (.pmac) | ✓ | ✓ | Layers, groups, blend modes and colour profile; a documented zip of PNGs and JSON |
+| Paint.MAC (.pmac) | ✓ | ✓ | Layers, groups, blend modes, text layers, masks, adjustment layers and colour profile; a [documented](docs/pmac-format.md) zip of PNGs and JSON |
 | OpenRaster (.ora) | ✓ | ✓ | Layers, for exchange with Krita, MyPaint and GIMP |
 | PNG, JPEG, HEIC, AVIF, TIFF, BMP, GIF, TGA | ✓ | ✓ | Saved flattened; JPEG puts transparency on white |
 | DDS | ✓ | ✓ | Saved uncompressed |

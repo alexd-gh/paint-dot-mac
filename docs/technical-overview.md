@@ -128,16 +128,11 @@ Paint.NET. History lives in memory and isn't saved with the file.
 
 ## The .pmac format
 
-A `.pmac` file is a zip archive, documented so that other tools can read it:
-
-| Entry | Contents |
-|---|---|
-| `manifest.json` | `{"format":"pmac","version":1,"width":W,"height":H,"layers":[…],"icc":"profile.icc"}`; layers are listed bottom to top, each with `name`, `visible`, `opacity` (0–1), `blendMode`, `file` and, for layers in groups, `groups` (outermost first, each with `id`, `name`, `isVisible`, `opacity`) |
-| `layers/N.png` | Layer N's pixels: straight-alpha, sRGB-encoded 8-bit RGBA |
-| `profile.icc` | The image's colour profile, when it has one |
-
-Blend mode names are `normal`, `multiply`, `additive`, `colorBurn`, `colorDodge`, `reflect`, `glow`, `overlay`,
-`difference`, `negation`, `lighten`, `darken`, `screen` and `xor`.
+A `.pmac` file is a plain zip archive with a JSON manifest (`manifest.json`), one full-canvas PNG per layer
+(`layers/N.png`, straight-alpha 8-bit RGBA), a PNG per layer mask (`masks/N.png`) and the colour profile
+(`profile.icc`), so other tools can read it. Version 2 adds editable text layers, layer masks and adjustment layers,
+and every layer still has a PNG, so readers that only know version 1 still open it. The full specification, with
+every manifest key, is in [The .pmac format](pmac-format.md).
 
 ## Updates
 

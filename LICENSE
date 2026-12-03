@@ -1,4 +1,4 @@
-Paint.MAC — Freeware License (version 1)
+Paint.MAC — Freeware License (version 2)
 
 Copyright (c) 2026 lxndrdndkv. All rights reserved.
 
@@ -61,7 +61,10 @@ Copyright (c) 2026 lxndrdndkv. All rights reserved.
    no accounts, analytics, tracking, advertising or crash reporting, and it
    sends nothing about you, your computer or your images to the author or to
    anyone else. Your images are read from and saved to your own computer and
-   stay there. The Software does not use the network itself; links in it,
+   stay there. The Software uses the network only when you ask it to: to
+   check for updates (on request, or daily if you turn that on), and to
+   download an optional third-party component you choose to install (see
+   section 14). These requests send no personal information. Links in it,
    such as the project page, open in your web browser.
 
 7. SENSITIVE INFORMATION. Images can contain personal or sensitive
@@ -93,3 +96,15 @@ Copyright (c) 2026 lxndrdndkv. All rights reserved.
 13. SEVERABILITY. If any part of this license is held unenforceable, that
     part is limited to the minimum extent necessary and the rest stays in
     effect.
+
+14. THIRD-PARTY COMPONENTS. The Software can download optional components
+    made by third parties, such as machine-learning models from Hugging
+    Face. They are not part of the Software, are not made, checked or
+    endorsed by the author, and are governed by their own licenses. By
+    downloading or installing one you accept its license, which you are
+    responsible for reviewing on its own website first, and you agree to
+    use it only as that license allows. THIRD-PARTY COMPONENTS ARE PROVIDED
+    "AS IS", WITHOUT WARRANTY OF ANY KIND, AND YOU USE THEM ENTIRELY AT YOUR
+    OWN RISK. SECTIONS 4 AND 5 APPLY TO THEM AND TO ANY RESULTS THEY
+    PRODUCE: THE AUTHOR TAKES NO RESPONSIBILITY AND HAS NO LIABILITY FOR
+    THEM, THEIR AVAILABILITY, THEIR LICENSES, OR WHAT THEY DO.

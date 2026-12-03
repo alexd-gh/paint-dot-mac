@@ -14,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.8](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.8) (December 2, 2026): commands that need an optional AI model offer to download it, show progress, and run when it's ready ([what's new](CHANGELOG.md#08--2026-12-02)) |
+| Latest version | [0.9](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.9) (December 3, 2026): movable dialogs with a Preview switch, a tidier AI Assist menu and eight new optional AI models ([what's new](CHANGELOG.md#09--2026-12-03)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -120,37 +120,44 @@ unzip it and drag **Paint.MAC** to Applications.
 - **13 adjustments:** Auto-Level, Black and White, Brightness / Contrast, Curves, Exposure, Highlights / Shadows,
   Hue / Saturation, Invert Alpha, Invert Colors, Levels, Posterize, Sepia, Temperature and Tint.
 - **48 effects** in Paint.NET's nine submenus: Artistic, Blurs, Color, Distort, Noise, Object, Photo, Render and
-  Stylize. Every dialog previews live on the canvas, and Effects › Repeat (⌘F) runs the last one again.
+  Stylize. Dialogs open in their own window you can move anywhere, with a **Preview** checkbox that shows the result
+  live on the canvas, and Effects › Repeat (⌘F) runs the last one again.
 
 ### AI Assist
 
-Everything in the **AI Assist** menu runs on Apple's on-device models, on your Mac, with no account. Paint.NET has no
+The **AI Assist** menu's Select, Text, Photo and Layer submenus run on Apple's on-device models, on your Mac, with no
+account. Its **Downloaded Models** submenu holds optional third-party models, kept apart. Paint.NET has no
 equivalent, so these commands have their own menu and the others keep Paint.NET's layout. AI Assist is experimental:
 check results before you save, or turn it off in the menu or in Settings › AI Assist.
 
-- **Select:** Select Subject (⌥⌘A), Select People, Select Faces, Select Text and Select Shapes. Selections are
-  soft-edged and follow the Tool Bar's selection mode. On macOS 27, the Magic Wand's **Object (AI)** option selects
-  the object you click or drag a box around (⇧-click adds a part, ⇧⌥-click removes one), and **Refine Selection
-  Edge** snaps a rough selection to the object's edge.
+- **Select:** Subject (⌥⌘A), Background, Main Subject Area, People, Faces, Animals, Text, Shapes, Documents and
+  Barcodes and QR Codes. Selections are soft-edged and follow the Tool Bar's selection mode. On macOS 27, the Magic
+  Wand's **Object (AI)** option selects the object you click or drag a box around (⇧-click adds a part, ⇧⌥-click
+  removes one), and **Refine Selection Edge** snaps a rough selection to the object's edge.
 - **Text:** Copy Text (⌥⌘T) copies the text in the image, or only the words inside the selection. **Translate
   Text** (macOS 15 or later) paints a translation on a new layer, matching each line's colours.
 - **Photo:** Auto Enhance (exposure, colour and contrast in one step, with optional red-eye removal), Straighten
-  (levels a tilted horizon), **Scan Document** (flattens a page, receipt or whiteboard photographed at an angle) and
-  Suggest Crop.
+  (levels a tilted horizon, with an angle you can adjust), Suggest Crop, **Scan Document** (flattens a page, receipt
+  or whiteboard photographed at an angle) and Pixelate Faces.
 - **Layer:** Remove Background, **Remove Object** (fills the selection with texture from around it), New Layer from
-  Subject, Pixelate Faces and **Trace Outline** (draws the outlines of shapes on a new layer).
+  Subject and **Trace Outline** (draws the outlines of shapes on a new layer).
 - **With Apple Intelligence:** **Describe an Edit** (⌥⌘E, macOS 26 or later) turns "warmer, with a soft vignette"
-  into Paint.MAC's own adjustments and effects, shows them for you to approve and applies them as one step you can
+  into Paint.MAC's own adjustments and effects, previews them for you to approve and applies them as one step you can
   undo. **Describe Image** writes alt text and **Name Layer from Content** names a layer after what it shows
-  (macOS 27). **New Layer from Image Playground** adds a picture from Apple's Image Playground, and ShaderLab can
-  write an effect from a description (experimental).
-- **Optional models** (downloaded only with your OK: a command that needs one offers to download it, or Settings › Plugins installs it): **Upscale Image 4×** and
-  **Denoise** (Real-ESRGAN), and **Lens Blur** and **New Layer from Depth Map** (Apple's Depth Anything V2). They run
-  on your Mac; Paint.MAC works the same without them.
+  (macOS 27). **Image Playground** adds a picture from Apple's Image Playground, and ShaderLab can write an effect
+  from a description (experimental).
+- **Downloaded Models** (optional; each is downloaded from Hugging Face only when you use it and accept its licence):
+  **Object at Click** (SAM 2.1), **Scene** › Sky, Trees and Plants, Water, Buildings, Vehicles, Animals… and Category
+  at Click (DETR), **Face Parts** › Hair, Skin, Eyes, Lips, Clothes… (face parsing), **Precise Cutout** (BiRefNet),
+  **Remove Large Object** (LaMa), **Upscale Image 4×** and **Denoise** (Real-ESRGAN), **Deblur** (NAFNet),
+  **Colorize** (DDColor), **Restore Faces** (GFPGAN), and **Lens Blur** and **New Layer from Depth Map** (Depth
+  Anything V2). Each row shows its model and download size. The models are made by third parties and come without
+  warranty: you use them at your own risk, under each model's own licence. They run on your Mac; Paint.MAC works the
+  same without them.
 
 <table>
   <tr>
-    <td width="32%"><img src="docs/images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist menu</sub></td>
+    <td width="32%"><img src="docs/images/model-download-prompt.jpg" alt="The licence and no-warranty prompt shown before a model downloads"><br><sub>Before a Downloaded Models download</sub></td>
     <td width="68%"><img src="docs/images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit: "warmer and more vivid, with a soft vignette"</sub></td>
   </tr>
 </table>
@@ -238,7 +245,7 @@ these screenshots, and the commit hashes in About are covered with a grey bar.
   <tr>
     <td><a href="docs/screenshots.md#adjustments"><img src="docs/images/adjust-curves.jpg" alt="Curves"></a><br><sub>Curves</sub></td>
     <td><a href="docs/screenshots.md#adjustments"><img src="docs/images/adjust-hue-saturation.jpg" alt="Hue / Saturation"></a><br><sub>Hue / Saturation</sub></td>
-    <td><a href="docs/screenshots.md#effects"><img src="docs/images/effect-zoom-blur.jpg" alt="Zoom Blur"></a><br><sub>An effect dialog</sub></td>
+    <td><a href="docs/screenshots.md#effects"><img src="docs/images/effect-dialog-preview.jpg" alt="The Clouds dialog in its own window with the Preview checkbox"></a><br><sub>An effect dialog, with Preview</sub></td>
   </tr>
   <tr>
     <td><a href="docs/screenshots.md#menus"><img src="docs/images/menu-adjustments.jpg" alt="Adjustments menu"></a><br><sub>Adjustments menu</sub></td>
@@ -276,7 +283,7 @@ browser.
 | Camera or scanner | Only through File › Acquire | Handled by macOS (Image Capture, Continuity Camera) |
 | Network (updates) | Only when you choose Check for Updates, or once a day if you switch on **Check for updates automatically** (off unless you tick it) | Asks GitHub's public API for the latest release of this repository. No account, identifier or details about your Mac are sent; GitHub sees your IP address, as with any download |
 | Network (Apple models) | The first time you use the Magic Wand's Object mode or Refine Selection Edge (macOS 27), or translate into a language that isn't on your Mac | macOS downloads Apple's object selection model once; for translation, macOS asks before downloading a language. Paint.MAC sends nothing |
-| Network (optional models) | Only when you agree: a command's download offer, Install in Settings › Plugins, or if you switched on automatic downloads | Downloads the model from its official Hugging Face repository. Nothing about you or your images is sent |
+| Network (optional models) | Only when you accept a model's licence: a command's download prompt, Install in Settings › Plugins, or automatic downloads for a model whose licence you accepted before | Downloads the model from its official Hugging Face repository. Nothing about you or your images is sent |
 | Apple Intelligence | Describe an Edit, Describe Image, Name Layer from Content, ShaderLab's writer | Apple's on-device language model, if Apple Intelligence is turned on. New Layer from Image Playground uses Apple's Image Playground, which may run on Apple's Private Cloud Compute |
 | Terminal | Only when you click **Update in Terminal** (Homebrew installs) | Opens Terminal with `brew upgrade --cask alexd-gh/tap/paintdotmac`, so you see every step |
 

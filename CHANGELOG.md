@@ -2,6 +2,27 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.9 — 2026-12-03
+
+Movable dialogs with a Preview switch, a tidier AI Assist menu, and eight new optional AI models.
+
+- **Movable dialogs.** Every command dialog opens in its own titled window that you can drag anywhere, even to another
+  screen, instead of a sheet over the image; the next one opens where you left the last. A **Preview** checkbox in
+  adjustments, effects, adjustment layers, Layer Properties, Rotate/Zoom and Color Profile shows the result on the
+  canvas or the original. **Straighten** now lets you adjust the angle and choose whether to crop the corners, and
+  **Describe an Edit** previews its plan before you apply it.
+- **AI Assist, reorganised.** Select, Text, Photo and Layer submenus run only on Apple's models; a separate
+  **Downloaded Models** submenu holds everything that needs a third-party model. The menu is down from 33 rows to 11.
+- **More to select.** Select › Background, Main Subject Area, Animals, Documents and Barcodes and QR Codes.
+- **Eight new optional models**, each downloaded from Hugging Face only when you use it and accept its licence:
+  **Object at Click** (SAM 2.1: click anything to select it), **Scene** (DETR: Sky, Trees and Plants, Water,
+  Buildings, Vehicles, Animals and more, or Category at Click), **Face Parts** (Hair, Skin, Eyes, Lips, Clothes…),
+  **Precise Cutout** (BiRefNet), **Remove Large Object** (LaMa), **Deblur** (NAFNet), **Colorize** (DDColor) and
+  **Restore Faces** (GFPGAN). Downloads are pinned to a fixed version and checked against published checksums.
+- **Third-party warning.** Before any model downloads, Paint.MAC says it's made by a third party, comes without
+  warranty and is used at your own risk, and that downloading accepts the model's licence, with a link to review it.
+  The app's license is now version 2, with a section on third-party components, so you're asked to accept it again.
+
 ## 0.8 — 2026-12-02
 
 Optional AI models are easier to get.

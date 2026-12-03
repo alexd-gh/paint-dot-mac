@@ -78,7 +78,7 @@ Background and Remove Object, and Apple Intelligence commands such as Describe a
 
 <table>
   <tr>
-    <td width="32%" rowspan="2"><img src="images/menu-ai-assist.jpg" alt="The AI Assist menu"><br><sub>AI Assist</sub></td>
+    <td width="32%" rowspan="2"><img src="images/model-download-prompt.jpg" alt="The licence and no-warranty prompt shown before a model downloads"><br><sub>Downloaded Models: the licence prompt</sub></td>
     <td width="68%"><img src="images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit</sub></td>
   </tr>
   <tr>
@@ -101,9 +101,9 @@ button.
 
 ## Effects
 
-Effect dialogs are generated from each effect's controls (sliders, angles, check boxes, choices and colours) and preview live. Zoom Blur has an amount and a centre point.
+Effect dialogs are generated from each effect's controls (sliders, angles, check boxes, choices and colours). Each opens in its own window you can move anywhere, and its Preview checkbox shows the result on the canvas or the original.
 
-![Zoom Blur dialog](images/effect-zoom-blur.jpg)
+![The Clouds dialog in its own movable window, with the Preview checkbox](images/effect-dialog-preview.jpg)
 
 ## New image and resize
 

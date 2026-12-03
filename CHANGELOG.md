@@ -2,6 +2,33 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.7 — 2026-12-02
+
+Paint.NET 6.0's layer kinds, closer tools, plugins in any language, optional AI models and a way to check AI Assist on
+any Mac. (0.6 was skipped.)
+
+- **Text layers:** the Text tool puts text on its own layer, and clicking it again reopens it for editing, with the
+  arrow keys, selection, input methods and Apple's Writing Tools. Layers › Rasterize Text Layer turns it into pixels.
+- **Layer masks** (Layers › Layer Mask): reveal all, hide all or from the selection; click the mask thumbnail and
+  paint black to hide, white to reveal. Masks move with their layer through rotate, flip, crop and resize.
+- **Adjustment layers** (Layers › New Adjustment Layer): 10 adjustments applied live to everything below; double-click
+  one to change it. All three are saved in .pmac (older files still open).
+- **Tools:** gradients stay editable after release (drag an endpoint; ⏎ finishes, ⎋ cancels). Brushes get a
+  Pressure choice (size, opacity or both) and Smoothing, the Eraser a fill pattern, and Shapes grow from 20 to 40.
+  Move Pixels' handles turn with a rotated selection.
+- **Workspace:** drag thumbnails to reorder open images. Older History steps are kept on disk, so long sessions use
+  less memory. New Settings: Tools (save the Tool Bar as startup defaults), Pen & Tablet (pressure curve),
+  Color (canvas colour management, convert to sRGB on open) and History steps in memory.
+- **Native plugins:** a `.pmplugin` folder (a manifest and an executable in any language) appears in the Effects menu
+  with a generated dialog and live preview, and runs as its own process.
+- **Optional models** in Settings › Plugins, installed only when you click Install: Upscale Image 4× and Denoise
+  (Real-ESRGAN), Lens Blur and New Layer from Depth Map (Depth Anything V2). Images save as **WebP and JPEG XL** when
+  `cwebp` / `cjxl` are installed.
+- **Check AI Models:** Settings › Diagnostics › Show Debug menu, then Debug › AI › Check AI Models…, runs every model
+  AI Assist uses on built-in test images and gives a report with the exact errors, to attach to an issue (for example
+  when a Mac says "Apple Intelligence is still getting ready"). The Debug menu also makes test images of any size and
+  shows Image Info.
+
 ## 0.5 — 2026-12-02
 
 New images now start at **Full HD (1920 × 1080)** instead of 800 × 600, and you can pick your own default.

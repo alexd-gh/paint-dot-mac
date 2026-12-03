@@ -14,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.5](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.5) (December 2, 2026): new images start at Full HD, with a default size you choose in Settings › Canvas, from presets up to 8K ([what's new](CHANGELOG.md#05--2026-12-02)) |
+| Latest version | [0.7](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.7) (December 2, 2026): text, mask and adjustment layers, editable gradients and 40 shapes, native plugins, optional upscale, denoise and lens blur, WebP and JPEG XL saving, and an AI model check ([what's new](CHANGELOG.md#07--2026-12-02)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -71,7 +71,8 @@ unzip it and drag **Paint.MAC** to Applications.
 ### Workspace
 
 - **One window, many images.** Every open image has a thumbnail at the top of the window, with `*` while it has
-  unsaved changes. Control-Tab and Control-Shift-Tab switch images; each keeps its own zoom and scroll position.
+  unsaved changes; drag thumbnails to reorder them. Control-Tab and Control-Shift-Tab switch images; each keeps its
+  own zoom and scroll position.
 - **Floating panels** for Tools, History, Layers and Colors that fade, snap and remember where you put them.
 - **The Tool Bar** under the title shows the options of the current tool, like Paint.NET's toolbar.
 - **Status bar** with the pointer position, selection size, image size and zoom; **rulers** in pixels, inches or
@@ -89,13 +90,13 @@ unzip it and drag **Paint.MAC** to Applications.
 | Move Selected Pixels, Move Selection | M | Move, scale with handles and right-drag to rotate the pixels or only the outline |
 | Zoom, Pan | Z, H | Click or drag to zoom; drag to pan, or hold Space and drag with any tool |
 | Paint Bucket | F | Fill similar colours, with tolerance, fill style and blend mode |
-| Gradient | G | Linear, Linear Reflected, Linear Diamond, Radial, Conical and two spirals, in colour or transparency mode |
-| Paintbrush, Eraser, Pencil | B, E, P | Width, hardness, antialiasing, blend mode and fill style; pen pressure changes the width |
+| Gradient | G | Linear, Linear Reflected, Linear Diamond, Radial, Conical and two spirals, in colour or transparency mode; drag the endpoints to change it after release (⏎ finishes, ⎋ cancels) |
+| Paintbrush, Eraser, Pencil | B, E, P | Width, hardness, antialiasing, blend mode and fill style; pen pressure changes size, opacity or both, and Smoothing steadies strokes |
 | Color Picker | K | Sample a pixel or an area, from the layer or the whole image (⌘) |
 | Clone Stamp | L | ⌘-click a source, then paint |
 | Recolor | R | Replace the secondary colour with the primary within a tolerance |
-| Text | T | Live-edited text with font, size, bold, italic, underline and alignment until you commit it |
-| Line / Curve, Shapes | O | Lines with Bézier or spline handles, arrowheads and dashes; 20 shapes, outlined, filled or both, editable with handles until you commit |
+| Text | T | Text on its own text layer, with font, size, bold, italic, underline and alignment; click it again to edit. Arrow keys, selection, input methods and Writing Tools work |
+| Line / Curve, Shapes | O | Lines with Bézier or spline handles, arrowheads and dashes; 40 shapes, outlined, filled or both, editable with handles until you commit |
 
 ### Layers and history
 
@@ -103,9 +104,13 @@ unzip it and drag **Paint.MAC** to Applications.
   Rotate / Zoom, move, go to, and Layer Properties (F4) with name, visibility, blend mode and opacity.
 - **14 blend modes:** Normal, Multiply, Additive, Color Burn, Color Dodge, Reflect, Glow, Overlay, Difference,
   Negation, Lighten, Darken, Screen and Xor. The GPU canvas and the CPU that saves your file blend identically.
-- **Layer groups,** as in Paint.NET 6.0: Group Layer (⌘G), Ungroup (⌥⌘G) and Group Properties, with drag and drop
-  between groups.
-- **Unlimited undo.** The History panel lists every step; click one to go back to it, and redo from there.
+- **Paint.NET 6.0's layer kinds:** layer groups (Group Layer ⌘G, Ungroup ⌥⌘G, drag and drop between groups);
+  **text layers** that stay editable until you paint on them or choose Layers › Rasterize Text Layer; **layer
+  masks** (Layers › Layer Mask: reveal all, hide all or from the selection; click the mask thumbnail and paint black
+  to hide, white to reveal); and **adjustment layers** (Layers › New Adjustment Layer: 10 adjustments applied live to
+  everything below; double-click to change).
+- **Unlimited undo.** The History panel lists every step; click one to go back to it, and redo from there. Older
+  steps are kept on disk, so long sessions use less memory.
 
 ### Image menu, adjustments and effects
 
@@ -139,6 +144,9 @@ check results before you save, or turn it off in the menu or in Settings › AI 
   undo. **Describe Image** writes alt text and **Name Layer from Content** names a layer after what it shows
   (macOS 27). **New Layer from Image Playground** adds a picture from Apple's Image Playground, and ShaderLab can
   write an effect from a description (experimental).
+- **Optional models** (Settings › Plugins, installed only when you click Install): **Upscale Image 4×** and
+  **Denoise** (Real-ESRGAN), and **Lens Blur** and **New Layer from Depth Map** (Apple's Depth Anything V2). They run
+  on your Mac; Paint.MAC works the same without them.
 
 <table>
   <tr>
@@ -155,7 +163,8 @@ check results before you save, or turn it off in the menu or in Settings › AI 
 | OpenRaster (.ora) | ✓ | ✓ | Layers, for exchange with Krita, MyPaint and GIMP |
 | PNG, JPEG, HEIC, AVIF, TIFF, BMP, GIF, TGA | ✓ | ✓ | Saved flattened; JPEG puts transparency on white |
 | DDS | ✓ | ✓ | Saved uncompressed |
-| WebP, JPEG XL, camera RAW and every other format macOS reads | ✓ | | |
+| WebP, JPEG XL | ✓ | ✓ | Saving uses your own `cwebp` / `cjxl` (Settings › Plugins offers `brew install webp jpeg-xl`) |
+| Camera RAW and every other format macOS reads | ✓ | | |
 | Paint.NET (.pdn) | ✓ | | Best effort, with layers |
 
 Also: **Print** (⌘P), **File › Acquire** from a scanner or camera through Image Capture, and **Import from iPhone or
@@ -168,6 +177,21 @@ Metal function with CodeLab-style comments that declare its controls (`@slider`,
 `@color`), runs it on the open image and saves it as a `.pmeffect` plugin. Plugins in
 `~/Library/Application Support/Paint.MAC/Effects` load without a restart, get the same generated dialog and live
 preview as the built-in effects, and appear under Effects › Plugins. Settings › Plugins lists any that fail to load.
+
+**Native plugins** (`.pmplugin`) can be written in any language: a folder with a `manifest.json` and an executable,
+placed in the same Effects folder. Paint.MAC builds the dialog from the manifest and runs the plugin as its own
+process, so it needs no special signing and can't crash the app.
+
+### Diagnostics
+
+**Settings › Diagnostics** copies a short system report and can turn on a **Debug menu**. Its **AI › Check AI
+Models…** runs every model AI Assist uses (Apple Intelligence, Image Playground, Vision, Core Image, translation and
+the optional models) on built-in test images and lists what passed, what isn't available on this Mac and why, with
+the exact error codes. If an AI Assist command fails, copy or save that report and attach it to an issue. The
+Debug menu also makes test images of any size, shows Image Info (layers, memory and history), and opens
+Paint.MAC's folders in Finder.
+
+<img src="docs/images/ai-model-check.jpg" width="520" alt="Check AI Models listing each Apple Intelligence check with its result">
 
 ### Updates
 
@@ -241,8 +265,8 @@ these screenshots, and the commit hashes in About are covered with a grey bar.
 ## Privacy and files
 
 Paint.MAC has **no telemetry, analytics or accounts**. AI Assist runs on your Mac and Paint.MAC uploads nothing.
-Paint.MAC's own only network request is the update check, made when you choose Check for Updates or, if you turned
-it on, once a day. macOS itself may download Apple's models for some AI Assist commands, as listed below. Help › Paint.MAC on GitHub opens this page in your
+Paint.MAC's own network requests are the update check, made when you choose Check for Updates or, if you turned
+it on, once a day, and downloading an optional model when you click Install in Settings › Plugins. macOS itself may download Apple's models for some AI Assist commands, as listed below. Help › Paint.MAC on GitHub opens this page in your
 browser.
 
 | Access | When | Why |
@@ -252,6 +276,7 @@ browser.
 | Camera or scanner | Only through File › Acquire | Handled by macOS (Image Capture, Continuity Camera) |
 | Network (updates) | Only when you choose Check for Updates, or once a day if you switch on **Check for updates automatically** (off unless you tick it) | Asks GitHub's public API for the latest release of this repository. No account, identifier or details about your Mac are sent; GitHub sees your IP address, as with any download |
 | Network (Apple models) | The first time you use the Magic Wand's Object mode or Refine Selection Edge (macOS 27), or translate into a language that isn't on your Mac | macOS downloads Apple's object selection model once; for translation, macOS asks before downloading a language. Paint.MAC sends nothing |
+| Network (optional models) | Only when you click **Install** in Settings › Plugins | Downloads the model from its official Hugging Face repository. Nothing about you or your images is sent |
 | Apple Intelligence | Describe an Edit, Describe Image, Name Layer from Content, ShaderLab's writer | Apple's on-device language model, if Apple Intelligence is turned on. New Layer from Image Playground uses Apple's Image Playground, which may run on Apple's Private Cloud Compute |
 | Terminal | Only when you click **Update in Terminal** (Homebrew installs) | Opens Terminal with `brew upgrade --cask alexd-gh/tap/paintdotmac`, so you see every step |
 
@@ -260,10 +285,11 @@ browser.
 | Location | Contents |
 |---|---|
 | `~/Library/Preferences/com.region03.paintdotmac.plist` | Settings, panel positions and visibility, the last New Image size, the Colors panel's More state, license acceptance, update choices (automatic checks, last check, skipped version) and the last release seen |
-| `~/Library/Application Support/Paint.MAC/Effects/` | Your `.pmeffect` shader plugins |
+| `~/Library/Application Support/Paint.MAC/Effects/` | Your `.pmeffect` and `.pmplugin` plugins |
+| `~/Library/Application Support/Paint.MAC/Components/` | Optional models you installed |
 | `~/Library/Saved Application State/com.region03.paintdotmac.savedState` | Window state kept by macOS |
 
-`brew uninstall --zap` deletes all three.
+`brew uninstall --zap` deletes all of these.
 
 ## Known limits
 
@@ -273,12 +299,10 @@ Paint.MAC aims at Paint.NET 5.2's feature set; this is where it differs today.
   implementations, so their output isn't pixel-identical. They run on the CPU, in parallel, with a live preview.
 - **8 bits per channel.** Layers are 8-bit RGBA (compositing is 32-bit floating point). HDR images are tone-mapped to
   standard range on open.
-- **WebP and JPEG XL** open but can't be saved, JPEG XR isn't supported (macOS has no codec), and DDS is saved
-  uncompressed.
+- **WebP and JPEG XL** are saved only when `cwebp` / `cjxl` are installed, JPEG XR isn't supported (macOS has no
+  codec), and DDS is saved uncompressed.
 - **Paint.NET .pdn files** open on a best-effort basis; save them as .pmac or OpenRaster to keep the layers.
-- **Not yet:** re-editing a gradient or rectangle selection after release, moving the caret inside text, a histogram
-  in Levels, reordering image thumbnails, text, mask and adjustment layers (Paint.NET 6.0), and native Swift
-  plugins.
+- **Not yet:** re-editing a rectangle selection after release and a histogram in Levels.
 
 How it works is in the [technical overview](docs/technical-overview.md).
 

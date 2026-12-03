@@ -14,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.7](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.7) (December 2, 2026): text, mask and adjustment layers, editable gradients and 40 shapes, native plugins, optional upscale, denoise and lens blur, WebP and JPEG XL saving, and an AI model check ([what's new](CHANGELOG.md#07--2026-12-02)) |
+| Latest version | [0.8](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.8) (December 2, 2026): commands that need an optional AI model offer to download it, show progress, and run when it's ready ([what's new](CHANGELOG.md#08--2026-12-02)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -144,7 +144,7 @@ check results before you save, or turn it off in the menu or in Settings › AI 
   undo. **Describe Image** writes alt text and **Name Layer from Content** names a layer after what it shows
   (macOS 27). **New Layer from Image Playground** adds a picture from Apple's Image Playground, and ShaderLab can
   write an effect from a description (experimental).
-- **Optional models** (Settings › Plugins, installed only when you click Install): **Upscale Image 4×** and
+- **Optional models** (downloaded only with your OK: a command that needs one offers to download it, or Settings › Plugins installs it): **Upscale Image 4×** and
   **Denoise** (Real-ESRGAN), and **Lens Blur** and **New Layer from Depth Map** (Apple's Depth Anything V2). They run
   on your Mac; Paint.MAC works the same without them.
 
@@ -266,7 +266,7 @@ these screenshots, and the commit hashes in About are covered with a grey bar.
 
 Paint.MAC has **no telemetry, analytics or accounts**. AI Assist runs on your Mac and Paint.MAC uploads nothing.
 Paint.MAC's own network requests are the update check, made when you choose Check for Updates or, if you turned
-it on, once a day, and downloading an optional model when you click Install in Settings › Plugins. macOS itself may download Apple's models for some AI Assist commands, as listed below. Help › Paint.MAC on GitHub opens this page in your
+it on, once a day, and downloading an optional model when you agree to it (a command's offer, or Install in Settings › Plugins). macOS itself may download Apple's models for some AI Assist commands, as listed below. Help › Paint.MAC on GitHub opens this page in your
 browser.
 
 | Access | When | Why |
@@ -276,7 +276,7 @@ browser.
 | Camera or scanner | Only through File › Acquire | Handled by macOS (Image Capture, Continuity Camera) |
 | Network (updates) | Only when you choose Check for Updates, or once a day if you switch on **Check for updates automatically** (off unless you tick it) | Asks GitHub's public API for the latest release of this repository. No account, identifier or details about your Mac are sent; GitHub sees your IP address, as with any download |
 | Network (Apple models) | The first time you use the Magic Wand's Object mode or Refine Selection Edge (macOS 27), or translate into a language that isn't on your Mac | macOS downloads Apple's object selection model once; for translation, macOS asks before downloading a language. Paint.MAC sends nothing |
-| Network (optional models) | Only when you click **Install** in Settings › Plugins | Downloads the model from its official Hugging Face repository. Nothing about you or your images is sent |
+| Network (optional models) | Only when you agree: a command's download offer, Install in Settings › Plugins, or if you switched on automatic downloads | Downloads the model from its official Hugging Face repository. Nothing about you or your images is sent |
 | Apple Intelligence | Describe an Edit, Describe Image, Name Layer from Content, ShaderLab's writer | Apple's on-device language model, if Apple Intelligence is turned on. New Layer from Image Playground uses Apple's Image Playground, which may run on Apple's Private Cloud Compute |
 | Terminal | Only when you click **Update in Terminal** (Homebrew installs) | Opens Terminal with `brew upgrade --cask alexd-gh/tap/paintdotmac`, so you see every step |
 

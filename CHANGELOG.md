@@ -2,6 +2,16 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.8 — 2026-12-02
+
+Optional AI models are easier to get.
+
+- **Download when needed.** Upscale Image 4×, Denoise, Lens Blur and New Layer from Depth Map offer to download their
+  model the first time you use them. The offer shows the model's size, licence and source; a progress sheet with
+  Cancel follows, and the command runs as soon as the model is ready.
+- **Or automatically.** Tick "Download models automatically when a command needs one" in the offer or in
+  Settings › Plugins to skip the question. Menu tooltips say when a command will download first.
+
 ## 0.7 — 2026-12-02
 
 Paint.NET 6.0's layer kinds, closer tools, plugins in any language, optional AI models and a way to check AI Assist on

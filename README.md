@@ -157,8 +157,12 @@ check results before you save, or turn it off in the menu or in Settings › AI 
 
 <table>
   <tr>
-    <td width="32%"><img src="docs/images/model-download-prompt.jpg" alt="The licence and no-warranty prompt shown before a model downloads"><br><sub>Before a Downloaded Models download</sub></td>
-    <td width="68%"><img src="docs/images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit: "warmer and more vivid, with a soft vignette"</sub></td>
+    <td width="37%"><img src="docs/images/menu-ai-assist.jpg" alt="The AI Assist menu with its Select submenu open"><br><sub>AI Assist › Select</sub></td>
+    <td width="63%"><img src="docs/images/menu-ai-assist-models.jpg" alt="AI Assist › Downloaded Models, each row showing its model and download size"><br><sub>AI Assist › Downloaded Models</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/model-download-prompt.jpg" alt="The licence and no-warranty prompt shown before a model downloads"><br><sub>Before a model downloads</sub></td>
+    <td><img src="docs/images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit: "warmer and more vivid, with a soft vignette"</sub></td>
   </tr>
 </table>
 

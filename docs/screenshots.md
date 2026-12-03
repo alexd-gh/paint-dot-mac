@@ -72,17 +72,23 @@ and a Plugins submenu for your own shader effects.
 
 ## AI Assist
 
-On-device commands built on Apple's models, in their own menu: selections of the subject, people, faces, text,
-shapes and objects, Live Text and translation, photo fixes such as Scan Document, layer commands such as Remove
-Background and Remove Object, and Apple Intelligence commands such as Describe an Edit. Paint.MAC uploads nothing.
+Commands on Apple's on-device models, in their own menu: selections of the subject, background, people, faces,
+animals, text, shapes, documents, barcodes and objects, Live Text and translation, photo fixes such as Scan Document,
+layer commands such as Remove Background and Remove Object, and Apple Intelligence commands such as Describe an Edit.
+Paint.MAC uploads nothing. Optional third-party models are kept apart in Downloaded Models; each row shows its model
+and download size, and nothing downloads until you accept the model's licence.
 
 <table>
   <tr>
-    <td width="32%" rowspan="2"><img src="images/model-download-prompt.jpg" alt="The licence and no-warranty prompt shown before a model downloads"><br><sub>Downloaded Models: the licence prompt</sub></td>
-    <td width="68%"><img src="images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit</sub></td>
+    <td width="37%"><img src="images/menu-ai-assist.jpg" alt="The AI Assist menu with its Select submenu open"><br><sub>AI Assist › Select</sub></td>
+    <td width="63%"><img src="images/menu-ai-assist-models.jpg" alt="AI Assist › Downloaded Models, each row showing its model and download size"><br><sub>AI Assist › Downloaded Models</sub></td>
   </tr>
   <tr>
-    <td><img src="images/select-subject.jpg" alt="Select Subject around the subject of a photo"><br><sub>Select Subject</sub></td>
+    <td><img src="images/model-download-prompt.jpg" alt="The licence and no-warranty prompt shown before a model downloads"><br><sub>The licence prompt before a model downloads</sub></td>
+    <td><img src="images/describe-edit.jpg" alt="Describe an Edit listing three planned edits for approval"><br><sub>Describe an Edit</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="images/select-subject.jpg" alt="Select Subject around the subject of a photo"><br><sub>Select Subject</sub></td>
   </tr>
 </table>
 

@@ -14,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.9.2](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.9.2) (December 3, 2026): photo metadata (EXIF, GPS, IPTC and XMP) is kept when you save, a new Image › Properties window shows it and can remove the location, and WebP and JPEG XL keep colour profiles ([what's new](CHANGELOG.md#092--2026-12-03)) |
+| Latest version | [0.9.3](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.9.3) (December 3, 2026): dragging the floating panels is smooth now ([what's new](CHANGELOG.md#093--2026-12-03)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |

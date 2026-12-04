@@ -2,6 +2,11 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.9.3 — 2026-12-03
+
+- **Smooth panel dragging.** Dragging the Tools, Layers, Colors or History panel no longer jerks or slips back as it
+  moves. A panel still snaps back inside the canvas when you drop it, and still moves with the main window.
+
 ## 0.9.2 — 2026-12-03
 
 Photo metadata is kept when you save, and a new Image › Properties window shows it.

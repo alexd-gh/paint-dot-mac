@@ -100,7 +100,7 @@ New images now start at **Full HD (1920 × 1080)** instead of 800 × 600, and yo
 
 ## 0.4 — 2026-12-02
 
-The rest of the AI Assist plan. Everything runs on your Mac with Apple's on-device models, and AI Assist is marked
+More AI Assist tools. Everything runs on your Mac with Apple's on-device models, and AI Assist is marked
 experimental: check results before you save, or turn it off in the menu or Settings › AI Assist.
 
 - **Object Select** (macOS 27). The Magic Wand's new **Object (AI)** option selects the object you click, or the one

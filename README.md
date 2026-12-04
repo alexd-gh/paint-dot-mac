@@ -14,7 +14,7 @@ published. The Homebrew cask is in the shared tap [alexd-gh/homebrew-tap](https:
 
 | | |
 |---|---|
-| Latest version | [0.9.1](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.9.1) (December 3, 2026): a narrower Downloaded Models menu. 0.9 added movable dialogs with a Preview switch, a tidier AI Assist menu and eight new optional AI models ([what's new](CHANGELOG.md#091--2026-12-03)) |
+| Latest version | [0.9.2](https://github.com/alexd-gh/paint-dot-mac/releases/tag/v0.9.2) (December 3, 2026): photo metadata (EXIF, GPS, IPTC and XMP) is kept when you save, a new Image › Properties window shows it and can remove the location, and WebP and JPEG XL keep colour profiles ([what's new](CHANGELOG.md#092--2026-12-03)) |
 | Requires | macOS 14 Sonoma or later |
 | Runs on | Apple silicon and Intel (universal app) |
 | Graphics | Metal (every Mac that runs macOS 14 has it) |
@@ -115,8 +115,10 @@ unzip it and drag **Paint.MAC** to Applications.
 ### Image menu, adjustments and effects
 
 - **Image:** Crop to Selection, Resize (Best Quality, Lanczos, Bilinear, Nearest Neighbor and Super Sampling, by
-  percentage or size), Canvas Size with an anchor, flips, rotations, Flatten, and Color Profile (assign or convert
-  sRGB, Display P3, Adobe RGB and ProPhoto RGB).
+  percentage or size), Canvas Size with an anchor, flips, rotations, Flatten, Color Profile (assign or convert
+  sRGB, Display P3, Adobe RGB and ProPhoto RGB), and **Properties** (⌥⌘I): the image's size and profile and the
+  photo's camera, exposure, date, location, title, keywords and rating, with **Show in Maps** and **Remove
+  Location**.
 - **13 adjustments:** Auto-Level, Black and White, Brightness / Contrast, Curves, Exposure, Highlights / Shadows,
   Hue / Saturation, Invert Alpha, Invert Colors, Levels, Posterize, Sepia, Temperature and Tint.
 - **48 effects** in Paint.NET's nine submenus: Artistic, Blurs, Color, Distort, Noise, Object, Photo, Render and
@@ -181,6 +183,11 @@ check results before you save, or turn it off in the menu or in Settings › AI 
 Also: **Print** (⌘P), **File › Acquire** from a scanner or camera through Image Capture, and **Import from iPhone or
 iPad** with Continuity Camera. Embedded colour profiles are kept, and HDR images are tone-mapped on open.
 
+**Photo metadata** is kept when you save: camera, date and location (EXIF, GPS and IPTC) and XMP (ratings,
+keywords, captions, edit history and Lightroom settings), in JPEG, PNG, HEIC, AVIF, TIFF, WebP, JPEG XL and .pmac.
+The orientation is reset to upright and the size follows crops and resizes. To save without it, clear **Keep photo
+metadata** in the save panel, or use Image › Properties › Remove Location to drop just the location.
+
 ### Plugins
 
 Paint.NET's Windows plugins can't run on a Mac, so Paint.MAC has its own. **Effects › ShaderLab** edits a short
@@ -227,6 +234,7 @@ Paint.NET's shortcuts, with ⌘ for Ctrl. Help › Keyboard Shortcuts lists them
 | ⌘C, ⇧⌘C | Copy, Copy Flattened | ⌘V, ⇧⌘V, ⌥⌘V | Paste, into New Layer, into New Image |
 | ⌘+, ⌘−, ⌘B, ⌘0 | Zoom in, out, to window, actual size | ⌘', ⌥⌘R | Pixel grid, rulers |
 | ⌘R, ⇧⌘R | Resize, Canvas Size | ⇧⌘X, ⇧⌘F | Crop to Selection, Flatten |
+| ⌥⌘I | Image Properties | | |
 | ⇧⌘N, ⇧⌘D | Add New Layer, Duplicate Layer | ⌃⌘M, F4 | Merge Layer Down, Layer Properties |
 | ⌘G, ⌥⌘G | Group, Ungroup | ⌘F | Repeat last effect |
 | F5–F8 or ⌘1–⌘4 | Tools, History, Layers, Colors | ⌃Tab, ⌃⇧Tab | Next, previous image |
@@ -270,6 +278,11 @@ these screenshots, and the commit hashes in About are covered with a grey bar.
     <td><a href="docs/screenshots.md#updates"><img src="docs/images/update-window.jpg" alt="Software Update"></a><br><sub>Software Update</sub></td>
     <td><a href="docs/screenshots.md#updates"><img src="docs/images/settings-updates.jpg" alt="Settings: Updates"></a><br><sub>Settings › Updates</sub></td>
     <td><a href="docs/screenshots.md#first-launch"><img src="docs/images/license-prompt.jpg" alt="License prompt"></a><br><sub>First launch</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots.md#image-properties"><img src="docs/images/image-properties.jpg" alt="Image Properties with camera, exposure, date and location"></a><br><sub>Image Properties</sub></td>
+    <td></td>
+    <td></td>
   </tr>
 </table>
 

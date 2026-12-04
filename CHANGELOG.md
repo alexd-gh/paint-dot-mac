@@ -2,6 +2,23 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.9.2 — 2026-12-03
+
+Photo metadata is kept when you save, and a new Image › Properties window shows it.
+
+- **Photo metadata survives a save.** Opening a photo and saving it again keeps its camera, date and location tags
+  (EXIF, GPS and IPTC) and its XMP: ratings, keywords, captions, edit history and Lightroom/Camera Raw settings. This
+  works for JPEG, PNG, HEIC, AVIF, TIFF, WebP, JPEG XL and .pmac. The orientation is reset to upright, because the
+  picture is already turned the right way, and the size follows crops and resizes. A **Keep photo metadata** box in
+  the save panel saves without it.
+- **Image › Properties** (⌥⌘I) shows the file, size, layers and colour profile, and the photo's camera and lens,
+  exposure, date taken, location, title, caption, keywords, rating and copyright. **Show in Maps** opens the spot in
+  Maps, and **Remove Location** drops the GPS position and place names so the next save leaves them out.
+- **WebP and JPEG XL keep colour profiles.** A Display P3 or Adobe RGB image saved as WebP or JPEG XL used to show
+  the wrong colours; the profile is now embedded.
+- **Steadier panels.** Dragging the Tools, Layers, Colors or History panel no longer makes it flicker, and a panel
+  dropped near an edge slides to the margin.
+
 ## 0.9.1 — 2026-12-03
 
 - **A narrower Downloaded Models menu.** Each row's badge now shows the model's short name and size, or a tick once

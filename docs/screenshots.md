@@ -9,7 +9,7 @@ bar; everything else is as the app shows it.
 [First launch](#first-launch) · [Workspace](#workspace) · [Selections](#selections) · [Shapes](#shapes) · [Layer properties](#layer-properties) ·
 [Menus](#menus) · [Adjustments](#adjustments) · [Effects](#effects) · [New image and resize](#new-image-and-resize) ·
 [Colors](#colors) · [ShaderLab](#shaderlab) · [Settings](#settings) · [Keyboard shortcuts](#keyboard-shortcuts) ·
-[Updates](#updates) · [About](#about)
+[Image properties](#image-properties) · [Updates](#updates) · [About](#about)
 
 Back to the [README](../README.md) · [Technical overview](technical-overview.md)
 
@@ -162,6 +162,15 @@ Metal device and the canvas cache per image; Plugins lists the loaded shader plu
 Help › Keyboard Shortcuts lists every tool key and menu shortcut, with a filter.
 
 ![Keyboard Shortcuts](images/keyboard-shortcuts.jpg)
+
+## Image properties
+
+Image › Properties (⌥⌘I, from 0.9.2) shows the image's file, size and colour profile, and the photo metadata kept
+from the file you opened: camera and lens, exposure, date taken, location, title, keywords and rating. Show in Maps
+opens the location in Maps; Remove Location drops it, so the next save leaves it out. The sample photo's tags were
+made up for this screenshot.
+
+![Image Properties with camera, exposure, date and location](images/image-properties.jpg)
 
 ## Updates
 

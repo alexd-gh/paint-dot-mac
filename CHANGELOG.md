@@ -2,6 +2,13 @@
 
 Paint.MAC's releases, newest first. Each release's notes are also on its [Releases](https://github.com/alexd-gh/paint-dot-mac/releases) page.
 
+## 0.9.4 — 2026-12-03
+
+- **Resizable panels.** The Tools, History, Layers and Colors panels resize from any edge or corner, like normal
+  windows. Tools rearranges its buttons to the shape you give it, from one column to one row, and fits itself to the
+  grid when you let go. The Colors palette and the History and Layers lists use the extra room, and sizes are
+  remembered.
+
 ## 0.9.3 — 2026-12-03
 
 - **Smooth panel dragging.** Dragging the Tools, Layers, Colors or History panel no longer jerks or slips back as it
